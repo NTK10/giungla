@@ -8,10 +8,11 @@ FONT = """@font-face{font-family:"Schibsted Grotesk";font-weight:400;font-displa
 @font-face{font-family:"Chivo Mono";font-weight:600;font-display:swap;src:url(fonts/chivo-mono-latin-600-normal.woff2) format("woff2")}"""
 
 PAGINA = """<!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{{if(localStorage.getItem('giungla-tema')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 <title>{titolo} | La giungla delle bollette</title>
 <meta name="description" content="{descr}">
 <link rel="canonical" href="https://lagiungladellebollette.it/{url}">
@@ -85,7 +86,7 @@ def privacy(c):
 <h2>I dati tecnici della visita</h2>
 <p>Il sito è ospitato da GitHub Pages, servizio di GitHub, Inc. (Stati Uniti). Come ogni server web, GitHub registra l'indirizzo IP e i dati tecnici delle richieste per motivi di sicurezza e funzionamento del servizio. Noi non abbiamo accesso a questi registri. Il trasferimento verso gli Stati Uniti avviene secondo le garanzie descritte nella <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">informativa privacy di GitHub</a>. La base giuridica è il legittimo interesse a rendere il sito disponibile e sicuro.</p>
 <h2 id="cookie">Cookie e memoria del browser</h2>
-<p>Il sito non installa cookie. Per comodità salva nel tuo browser (con la funzione <i>localStorage</i>) le scelte che fai nella classifica: luce o gas, consumi, regione, filtri e, se li inserisci, i prezzi della tua bolletta. Questi dati restano solo sul tuo dispositivo e non vengono mai inviati a noi o ad altri.</p>
+<p>Il sito non installa cookie. Per comodità salva nel tuo browser (con la funzione <i>localStorage</i>) le scelte che fai nella classifica: luce o gas, consumi, regione, filtri, tema chiaro o scuro e, se li inserisci, i prezzi della tua bolletta. Questi dati restano solo sul tuo dispositivo e non vengono mai inviati a noi o ad altri.</p>
 <p>Si tratta di uno strumento tecnico usato solo per un servizio che hai chiesto tu, quindi secondo le Linee guida del Garante privacy su cookie e altri strumenti di tracciamento (10 giugno 2021) non serve il consenso né un banner. Puoi cancellare queste preferenze quando vuoi dalle impostazioni del browser, alla voce dati dei siti.</p>
 <h2>Link ai fornitori</h2>
 <p>I pulsanti "Vai all'offerta" portano ai siti dei fornitori di energia. Da lì valgono le loro informative privacy e i loro cookie, che non controlliamo. Nei link non aggiungiamo codici di tracciamento o di affiliazione.</p>

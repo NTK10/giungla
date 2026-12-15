@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('giungla-tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <meta name="claude:search" content="Comparatore indipendente e simpatico delle offerte luce e gas per le famiglie italiane, basato sugli open data ufficiali ARERA e aggiornato ogni notte. Su una giungla verde con un grande tucano diffidente, due pannelli a palette in stile aeroporto mostrano il prezzo di oggi per luce e gas su una liana che separa il buon prezzo dal caro, con l'offerta migliore. Sotto, una classifica chiara tra piante carnivore illustrate, felci e foglie di palma.">
 __HEAD__
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -54,6 +55,18 @@ html{scroll-padding-top:72px}
 .top.small .logo{font-size:16px}
 .top nav a{border-bottom:3px solid transparent;transition:border-color .2s}
 .top nav a.on{border-bottom-color:#0b0b0b}
+.top nav{margin-left:auto}
+.tema{flex:none;position:relative;width:62px;height:34px;border-radius:999px;border:2px solid #0b0b0b;background:#fff;padding:0;cursor:pointer;transition:background .25s}
+.tema>svg{position:absolute;top:50%;width:15px;height:15px;transform:translateY(-50%);color:#0b0b0b;opacity:.45;transition:color .25s}
+.tema>.s{left:8px}.tema>.m{right:8px}
+.tema .k{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#0b0b0b;color:#fff;display:grid;place-items:center;transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .25s,color .25s}
+.tema .k svg{width:16px;height:16px;grid-area:1/1;transition:opacity .2s,transform .35s}
+.tema .k .m{opacity:0;transform:rotate(-90deg)}
+.tema[aria-checked=true]{background:#0b0b0b}
+.tema[aria-checked=true]>svg{color:#fff}
+.tema[aria-checked=true] .k{transform:translateX(28px);background:var(--gr);color:#0b0b0b}
+.tema[aria-checked=true] .k .s{opacity:0;transform:rotate(90deg)}
+.tema[aria-checked=true] .k .m{opacity:1;transform:none}
 @media(max-width:640px){header.top .wrap{flex-wrap:nowrap}header.top nav{flex-wrap:nowrap;overflow-x:auto;gap:0 14px;font-size:14px;scrollbar-width:none;flex:1;justify-content:flex-start}header.top nav a{white-space:nowrap;flex:none}header.top.small .logo span{display:none}header.top .logo{font-size:15px}header.top .logo svg{width:40px;height:40px}}
 .top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
 .logo{display:flex;gap:12px;align-items:center;text-decoration:none;color:#0b0b0b;font-weight:800;font-size:clamp(18px,2.4vw,22px);line-height:1.05}
@@ -67,7 +80,16 @@ html{scroll-padding-top:72px}
   <div class="wrap">
     <a class="logo" href="#su">__LOGO__<span>La giungla<br>delle bollette</span></a>
     <nav aria-label="Sezioni"><a href="#classifica">Classifica</a><a href="#mercato">Fisso o variabile</a><a href="#andamento">Andamento</a><a href="#come">Come funziona</a></nav>
+    <button class="tema" type="button" role="switch" aria-checked="false" aria-label="Tema scuro"><svg class="s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z"/><path d="M18.313 16.91l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.218 -1.567l.102 .07z"/><path d="M7.007 16.993a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z"/><path d="M4 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z"/><path d="M21 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z"/><path d="M6.213 4.81l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.217 -1.567l.102 .07z"/><path d="M19.107 4.893a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z"/><path d="M12 2a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z"/><path d="M12 7a5 5 0 1 1 -4.995 5.217l-.005 -.217l.005 -.217a5 5 0 0 1 4.995 -4.783z"/></svg><svg class="m" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.992a10 10 0 1 0 9.236 13.838c.341 -.82 -.476 -1.644 -1.298 -1.31a6.5 6.5 0 0 1 -6.864 -10.787l.077 -.08c.551 -.63 .113 -1.653 -.758 -1.653h-.266l-.068 -.006l-.06 -.002z"/></svg><span class="k"><svg class="s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z"/><path d="M18.313 16.91l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.218 -1.567l.102 .07z"/><path d="M7.007 16.993a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z"/><path d="M4 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z"/><path d="M21 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z"/><path d="M6.213 4.81l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.217 -1.567l.102 .07z"/><path d="M19.107 4.893a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z"/><path d="M12 2a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z"/><path d="M12 7a5 5 0 1 1 -4.995 5.217l-.005 -.217l.005 -.217a5 5 0 0 1 4.995 -4.783z"/></svg><svg class="m" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.992a10 10 0 1 0 9.236 13.838c.341 -.82 -.476 -1.644 -1.298 -1.31a6.5 6.5 0 0 1 -6.864 -10.787l.077 -.08c.551 -.63 .113 -1.653 -.758 -1.653h-.266l-.068 -.006l-.06 -.002z"/></svg></span></button>
   </div>
+  <script>
+  {
+  const b = document.querySelector('.tema'), r = document.documentElement;
+  const set = d => { r.dataset.theme = d ? 'dark' : 'light'; b.setAttribute('aria-checked', d); };
+  set(r.dataset.theme === 'dark');
+  b.addEventListener('click', () => { const d = b.getAttribute('aria-checked') !== 'true'; set(d); try { localStorage.setItem('giungla-tema', d ? 'dark' : 'light'); } catch (e) {} });
+  }
+  </script>
 </header>
 
 <style>
@@ -356,7 +378,6 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
 
 <style>
 .fa h2{font-size:clamp(28px,4vw,44px);margin-bottom:22px}
-.fa .fq{max-width:920px}
 .fq{padding:0;margin-top:12px}
 .fq summary{display:flex;align-items:center;padding:16px 20px;cursor:pointer}
 .fq summary h3{font-size:clamp(17px,2vw,20px);line-height:1.25}
