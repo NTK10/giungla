@@ -44,6 +44,7 @@ PAGINA = """<!DOCTYPE html>
 {corpo}
 </div></main>
 {footer}
+{stats}
 <script>
 const testa = document.querySelector('.top');
 addEventListener('scroll', () => testa.classList.toggle('small', scrollY > 40), {{passive: true}});
@@ -73,16 +74,28 @@ def config(root):
     mancanti = [k for k in ("titolare", "email") if not c.get(k)]
     if mancanti:
         print("ATTENZIONE: completa " + ", ".join(mancanti) + " in scripts/legale.json")
-    return {"titolare": c.get("titolare") or "[nome e cognome da inserire]", "email": c.get("email") or "[email da inserire]", "aggiornato": c.get("aggiornato", "15 dicembre 2026")}
+    return {"titolare": c.get("titolare") or "[nome e cognome da inserire]", "email": c.get("email") or "[email da inserire]", "aggiornato": c.get("aggiornato", "15 dicembre 2026"), "cloudflare": (c.get("cloudflare_token") or "").strip()}
+
+
+def statistiche(c):
+    if not c["cloudflare"]:
+        return ""
+    return f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{json.dumps({'token': c['cloudflare']})}'></script>"
 
 
 def privacy(c):
     t, e = html.escape(c["titolare"]), html.escape(c["email"])
+    stat = ""
+    if c["cloudflare"]:
+        stat = ("<h2>Statistiche di visita</h2><p>Per sapere quante persone usano il sito usiamo Cloudflare Web Analytics, di Cloudflare, Inc. (Stati Uniti). "
+                "Non usa cookie, non salva nulla sul tuo dispositivo e non ti segue su altri siti: conta solo visite, pagine viste, Paese e tipo di dispositivo in forma aggregata. "
+                "Per farlo il tuo browser contatta i server di Cloudflare, che vedono l'indirizzo IP come qualsiasi server web. La base giuridica è il legittimo interesse a capire come viene usato il sito. "
+                "Puoi leggere come Cloudflare tratta i dati nella sua <a href=\"https://www.cloudflare.com/it-it/privacypolicy/\" rel=\"noopener\">informativa privacy</a>.</p>")
     return f"""<p>Questo sito è fatto per non raccogliere dati su di te. Qui trovi cosa succede quando lo visiti, in parole semplici. È l'informativa prevista dall'articolo 13 del Regolamento UE 2016/679 (GDPR).</p>
 <h2>Chi è il titolare</h2>
 <p>{t}, contattabile all'indirizzo <a href="mailto:{e}">{e}</a>.</p>
 <h2>Cosa non raccogliamo</h2>
-<ul><li>Non ci sono account, moduli o iscrizioni.</li><li>Non usiamo cookie di profilazione, pubblicità o pixel di tracciamento.</li><li>Non usiamo strumenti di statistica che ti identificano.</li><li>I caratteri tipografici sono ospitati sul sito stesso: la tua visita non viene comunicata a Google o ad altri servizi esterni.</li></ul>
+<ul><li>Non ci sono account, moduli o iscrizioni.</li><li>Non usiamo cookie di profilazione, pubblicità o pixel di tracciamento.</li><li>Non usiamo strumenti di statistica che ti identificano.</li><li>I caratteri tipografici sono ospitati sul sito stesso, senza richieste a Google.</li></ul>{stat}
 <h2>I dati tecnici della visita</h2>
 <p>Il sito è ospitato da GitHub Pages, servizio di GitHub, Inc. (Stati Uniti). Come ogni server web, GitHub registra l'indirizzo IP e i dati tecnici delle richieste per motivi di sicurezza e funzionamento del servizio. Noi non abbiamo accesso a questi registri. Il trasferimento verso gli Stati Uniti avviene secondo le garanzie descritte nella <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">informativa privacy di GitHub</a>. La base giuridica è il legittimo interesse a rendere il sito disponibile e sicuro.</p>
 <h2 id="cookie">Cookie e memoria del browser</h2>
@@ -124,6 +137,6 @@ def genera(root, site, logo, template, simboli, agg, fonti):
         ("privacy", "Privacy e cookie", "Come La giungla delle bollette tratta i dati: niente account, niente cookie, niente tracciamento.", privacy(c)),
         ("note-legali", "Note legali", "Fonte dei dati, metodo di calcolo, indipendenza e responsabilità di La giungla delle bollette.", note(c)),
     ):
-        pagina = PAGINA.format(titolo=titolo, descr=descr, url=url, base=base, simboli=simboli, header=header, footer=footer, data=c["aggiornato"], corpo=corpo)
+        pagina = PAGINA.format(titolo=titolo, descr=descr, url=url, base=base, simboli=simboli, header=header, footer=footer, data=c["aggiornato"], corpo=corpo, stats=statistiche(c))
         (site / f"{url}.html").write_text(pagina, encoding="utf-8")
     return c

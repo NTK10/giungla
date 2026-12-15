@@ -470,7 +470,7 @@ def main():
     fonti = "; ".join(x for x in (indici.get("pun", {}).get("fonte"), indici.get("psv", {}).get("fonte")) if x) or "non disponibili"
     agg = f"Dati del Portale Offerte del {seo.data_it(giorno)}, aggiornati ogni notte."
     lc = legale.genera(ROOT, SITE, logo, TEMPLATE.read_text(encoding="utf-8"), (ROOT / "scripts" / "fronde.svg").read_text(encoding="utf-8"), agg, fonti)
-    pagina = TEMPLATE.read_text(encoding="utf-8").replace("__FONT__", legale.FONT).replace("__EMAIL__", html.escape(lc["email"])).replace("__HEAD__", seo.testa(rs, domande)).replace("__FAQ__", seo.sezione_faq(domande)).replace("__LOGO__", logo).replace("__PIANTE__", (ROOT / "scripts" / "piante.svg").read_text(encoding="utf-8") + (ROOT / "scripts" / "fronde.svg").read_text(encoding="utf-8")).replace("__DATI__", js.replace("</", "<\\/"))
+    pagina = TEMPLATE.read_text(encoding="utf-8").replace("__FONT__", legale.FONT).replace("__EMAIL__", html.escape(lc["email"])).replace("__STATS__", legale.statistiche(lc)).replace("__HEAD__", seo.testa(rs, domande)).replace("__FAQ__", seo.sezione_faq(domande)).replace("__LOGO__", logo).replace("__PIANTE__", (ROOT / "scripts" / "piante.svg").read_text(encoding="utf-8") + (ROOT / "scripts" / "fronde.svg").read_text(encoding="utf-8")).replace("__DATI__", js.replace("</", "<\\/"))
     (SITE / "index.html").write_text(pagina, encoding="utf-8")
     (SITE / "CNAME").write_text("lagiungladellebollette.it\n", encoding="utf-8")
     print(f"Sito generato in {SITE} con i dati del {giorno:%d/%m/%Y}")
