@@ -21,14 +21,12 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, giungla]
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - uses: actions/checkout@v5
       - name: Scarica open data e genera il sito
-        run: python scripts/build.py --storico "${{ github.event.inputs.settimane || 0 }}"
+        run: python3 scripts/build.py --storico "${{ github.event.inputs.settimane || 0 }}"
       - name: Salva lo storico dei prezzi
         run: |
           git config user.name "giungla-bot"
@@ -36,12 +34,26 @@ jobs:
           git add data/storico.json
           git diff --cached --quiet || git commit -m "Storico prezzi $(date +%F)"
           git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sito
+          path: site
+          retention-days: 3
+
+  pubblica:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sito
+          path: site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
-    needs: build
+    needs: pubblica
     runs-on: ubuntu-latest
     environment:
       name: github-pages
