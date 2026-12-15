@@ -467,7 +467,9 @@ def main():
     (SITE / "robots.txt").write_text(seo.robots(), encoding="utf-8")
     (SITE / "sitemap.xml").write_text(seo.sitemap(rs), encoding="utf-8")
     (SITE / "llms.txt").write_text(seo.llms(rs, domande), encoding="utf-8")
-    lc = legale.genera(ROOT, SITE, logo)
+    fonti = "; ".join(x for x in (indici.get("pun", {}).get("fonte"), indici.get("psv", {}).get("fonte")) if x) or "non disponibili"
+    agg = f"Dati del Portale Offerte del {seo.data_it(giorno)}, aggiornati ogni notte."
+    lc = legale.genera(ROOT, SITE, logo, TEMPLATE.read_text(encoding="utf-8"), (ROOT / "scripts" / "fronde.svg").read_text(encoding="utf-8"), agg, fonti)
     pagina = TEMPLATE.read_text(encoding="utf-8").replace("__FONT__", legale.FONT).replace("__EMAIL__", html.escape(lc["email"])).replace("__HEAD__", seo.testa(rs, domande)).replace("__FAQ__", seo.sezione_faq(domande)).replace("__LOGO__", logo).replace("__PIANTE__", (ROOT / "scripts" / "piante.svg").read_text(encoding="utf-8") + (ROOT / "scripts" / "fronde.svg").read_text(encoding="utf-8")).replace("__DATI__", js.replace("</", "<\\/"))
     (SITE / "index.html").write_text(pagina, encoding="utf-8")
     (SITE / "CNAME").write_text("lagiungladellebollette.it\n", encoding="utf-8")

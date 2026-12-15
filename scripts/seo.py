@@ -147,7 +147,7 @@ def robots():
 def sitemap(r):
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             f'  <url><loc>{URL}</loc><lastmod>{r["giorno"].isoformat()}</lastmod><changefreq>daily</changefreq></url>\n'
-            f'  <url><loc>{URL}privacy.html</loc></url>\n  <url><loc>{URL}note-legali.html</loc></url>\n</urlset>\n')
+            f'  <url><loc>{URL}privacy</loc></url>\n  <url><loc>{URL}note-legali</loc></url>\n</urlset>\n')
 
 
 def llms(r, q):

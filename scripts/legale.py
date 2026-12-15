@@ -14,38 +14,56 @@ PAGINA = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titolo} | La giungla delle bollette</title>
 <meta name="description" content="{descr}">
-<link rel="canonical" href="https://lagiungladellebollette.it/{file}">
+<link rel="canonical" href="https://lagiungladellebollette.it/{url}">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="theme-color" content="#00b66b">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+{base}
 <style>
-{font}
-:root{{color-scheme:light dark;--bg:light-dark(#fff,#0c0d0d);--ink:light-dark(#0b0b0b,#f2f2f2);--soft:light-dark(#4d524f,#a8adab);--gr:#00b66b;--blk:light-dark(#3446f0,#8b97ff)}}
-*{{box-sizing:border-box}}
-body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}}
-a{{color:var(--blk)}}
-.top{{background:var(--gr);padding:12px max(5vw,16px);border-bottom:3px solid #0b0b0b}}
-.top a{{display:inline-flex;gap:12px;align-items:center;text-decoration:none;color:#0b0b0b;font-weight:800;font-size:20px;line-height:1.05}}
-.top svg{{width:48px;height:48px}}
-main{{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,60px) max(5vw,16px) 60px}}
-h1{{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 8px}}
-h2{{font-size:22px;line-height:1.2;margin:36px 0 8px}}
-.agg{{color:var(--soft);font-size:15px;margin:0 0 24px}}
-li{{margin:4px 0}}
-.ft{{background:#0b0b0b;color:#eee;font-size:14px;padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px}}
-.ft a{{color:#a9b3ff}}
+.ph{{background:var(--gr);color:#0b0b0b}}
+.ph h1{{font-size:clamp(36px,5.6vw,62px)}}
+.ph p{{font-weight:600;margin:12px 0 0}}
+.ph .palm{{right:-30px;top:-30px;width:300px;color:#00804b;transform:rotate(8deg) scaleX(-1)}}
+@media(max-width:640px){{.ph .palm{{width:170px;right:-50px;top:-20px}}}}
+.testo{{font-size:17px;line-height:1.65}}
+.testo h2{{font-size:clamp(22px,2.6vw,28px);margin:40px 0 10px}}
+.testo h2:first-child{{margin-top:0}}
+.testo p,.testo ul{{margin:0 0 14px;max-width:68ch}}
+.testo li{{margin:6px 0}}
 </style>
 </head>
 <body>
-<header class="top"><a href="./">{logo}<span>La giungla<br>delle bollette</span></a></header>
-<main>
-<h1>{titolo}</h1>
-<p class="agg">Ultimo aggiornamento: {data}</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">{simboli}</svg>
+{header}
+<section class="ph band">
+  <svg class="deco palm" viewBox="-40 -60 280 220" aria-hidden="true"><use href="#p-palm"/></svg>
+  <div class="wrap"><h1>{titolo}</h1><p>Ultimo aggiornamento: {data}</p></div>
+</section>
+<main class="testo band"><div class="wrap">
 {corpo}
-</main>
-<footer class="ft">{piede}</footer>
+</div></main>
+{footer}
+<script>
+const testa = document.querySelector('.top');
+addEventListener('scroll', () => testa.classList.toggle('small', scrollY > 40), {{passive: true}});
+</script>
 </body>
 </html>
 """
+
+
+def parti(template, logo, email, agg, fonti):
+    s = template.replace("__FONT__", FONT).replace("__LOGO__", logo).replace("__EMAIL__", html.escape(email))
+    i = s.index("<style>")
+    base = s[i:s.index("</style>", i) + 8]
+    i = s.index("<style>\n.top{")
+    header = s[i:s.index("</header>", i) + 9].replace('href="#su"', 'href="./"')
+    for k in ("classifica", "mercato", "andamento", "come"):
+        header = header.replace(f'href="#{k}"', f'href="./#{k}"')
+    i = s.index("<style>\n.ft{")
+    footer = s[i:s.index("</footer>", i) + 9]
+    footer = footer.replace('<span id="agg"></span>', html.escape(agg)).replace('<span id="fonti"></span>', html.escape(fonti))
+    return base, header, footer
 
 
 def config(root):
@@ -55,11 +73,6 @@ def config(root):
     if mancanti:
         print("ATTENZIONE: completa " + ", ".join(mancanti) + " in scripts/legale.json")
     return {"titolare": c.get("titolare") or "[nome e cognome da inserire]", "email": c.get("email") or "[email da inserire]", "aggiornato": c.get("aggiornato", "15 dicembre 2026")}
-
-
-def piede(c):
-    e = html.escape(c["email"])
-    return f'<a href="./">Torna ai prezzi</a><a href="privacy.html">Privacy e cookie</a><a href="note-legali.html">Note legali</a><a href="mailto:{e}">Contatti</a>'
 
 
 def privacy(c):
@@ -99,15 +112,17 @@ def note(c):
 <p>Per segnalare un errore in un'offerta o per qualsiasi domanda scrivi a <a href="mailto:{e}">{e}</a>.</p>"""
 
 
-def genera(root, site, logo):
+def genera(root, site, logo, template, simboli, agg, fonti):
     c = config(root)
     fd = site / "fonts"
     fd.mkdir(parents=True, exist_ok=True)
     for f in (root / "scripts" / "fonts").glob("*.woff2"):
         (fd / f.name).write_bytes(f.read_bytes())
-    for file, titolo, descr, corpo in (
-        ("privacy.html", "Privacy e cookie", "Come La giungla delle bollette tratta i dati: niente account, niente cookie, niente tracciamento.", privacy(c)),
-        ("note-legali.html", "Note legali", "Fonte dei dati, metodo di calcolo, indipendenza e responsabilità di La giungla delle bollette.", note(c)),
+    base, header, footer = parti(template, logo, c["email"], agg, fonti)
+    for url, titolo, descr, corpo in (
+        ("privacy", "Privacy e cookie", "Come La giungla delle bollette tratta i dati: niente account, niente cookie, niente tracciamento.", privacy(c)),
+        ("note-legali", "Note legali", "Fonte dei dati, metodo di calcolo, indipendenza e responsabilità di La giungla delle bollette.", note(c)),
     ):
-        (site / file).write_text(PAGINA.format(titolo=titolo, descr=descr, file=file, font=FONT, logo=logo, data=c["aggiornato"], corpo=corpo, piede=piede(c)), encoding="utf-8")
+        pagina = PAGINA.format(titolo=titolo, descr=descr, url=url, base=base, simboli=simboli, header=header, footer=footer, data=c["aggiornato"], corpo=corpo)
+        (site / f"{url}.html").write_text(pagina, encoding="utf-8")
     return c
