@@ -51,7 +51,7 @@ html{scroll-padding-top:72px}
 <style>
 .top{padding-block:12px;background:var(--gr);color:#0b0b0b;overflow:visible;position:sticky;top:0;z-index:50;transition:padding .25s,box-shadow .25s}
 .top.small{padding-block:6px;box-shadow:0 3px 0 #0b0b0b}
-.top.small .logo svg{width:38px;height:38px}
+.top.small .logo svg{width:46px;height:46px}
 .top.small .logo{font-size:16px}
 .top nav a{border-bottom:3px solid transparent;transition:border-color .2s}
 .top nav a.on{border-bottom-color:#0b0b0b}
@@ -67,10 +67,10 @@ html{scroll-padding-top:72px}
 .tema[aria-checked=true] .k{transform:translateX(28px);background:var(--gr);color:#0b0b0b}
 .tema[aria-checked=true] .k .s{opacity:0;transform:rotate(90deg)}
 .tema[aria-checked=true] .k .m{opacity:1;transform:none}
-@media(max-width:640px){header.top .wrap{flex-wrap:nowrap}header.top nav{flex-wrap:nowrap;overflow-x:auto;gap:0 14px;font-size:14px;scrollbar-width:none;flex:1;justify-content:flex-start}header.top nav a{white-space:nowrap;flex:none}header.top.small .logo span{display:none}header.top .logo{font-size:15px}header.top .logo svg{width:40px;height:40px}}
+@media(max-width:640px){header.top .wrap{flex-wrap:nowrap}header.top nav{flex-wrap:nowrap;overflow-x:auto;gap:0 14px;font-size:14px;scrollbar-width:none;flex:1;justify-content:flex-start}header.top nav a{white-space:nowrap;flex:none}header.top.small .logo span{display:none}header.top .logo{font-size:15px}header.top .logo svg{width:50px;height:50px}}
 .top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
 .logo{display:flex;gap:12px;align-items:center;text-decoration:none;color:#0b0b0b;font-weight:800;font-size:clamp(18px,2.4vw,22px);line-height:1.05}
-.logo svg{width:54px;height:54px;flex:none;transition:width .25s,height .25s}
+.logo svg{width:68px;height:68px;flex:none;transition:width .25s,height .25s}
 .logo{transition:font-size .25s}
 .top nav{display:flex;flex-wrap:wrap;gap:0 20px}
 .top nav a{color:#0b0b0b;text-decoration:none;font-weight:600;padding:10px 0}
@@ -78,7 +78,7 @@ html{scroll-padding-top:72px}
 </style>
 <header class="top band">
   <div class="wrap">
-    <a class="logo" href="#su">__LOGO__<span>La giungla<br>delle bollette</span></a>
+    <a class="logo" href="#su" aria-label="La giungla delle bollette, torna in cima">__LOGO__</a>
     <nav aria-label="Sezioni"><a href="#classifica">Classifica</a><a href="#mercato">Fisso o variabile</a><a href="#andamento">Andamento</a><a href="#come">Come funziona</a></nav>
     <button class="tema" type="button" role="switch" aria-checked="false" aria-label="Tema scuro"><svg class="s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z"/><path d="M18.313 16.91l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.218 -1.567l.102 .07z"/><path d="M7.007 16.993a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z"/><path d="M4 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z"/><path d="M21 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z"/><path d="M6.213 4.81l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.217 -1.567l.102 .07z"/><path d="M19.107 4.893a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z"/><path d="M12 2a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z"/><path d="M12 7a5 5 0 1 1 -4.995 5.217l-.005 -.217l.005 -.217a5 5 0 0 1 4.995 -4.783z"/></svg><svg class="m" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.992a10 10 0 1 0 9.236 13.838c.341 -.82 -.476 -1.644 -1.298 -1.31a6.5 6.5 0 0 1 -6.864 -10.787l.077 -.08c.551 -.63 .113 -1.653 -.758 -1.653h-.266l-.068 -.006l-.06 -.002z"/></svg><span class="k"><svg class="s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z"/><path d="M18.313 16.91l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.218 -1.567l.102 .07z"/><path d="M7.007 16.993a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z"/><path d="M4 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z"/><path d="M21 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z"/><path d="M6.213 4.81l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.217 -1.567l.102 .07z"/><path d="M19.107 4.893a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z"/><path d="M12 2a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z"/><path d="M12 7a5 5 0 1 1 -4.995 5.217l-.005 -.217l.005 -.217a5 5 0 0 1 4.995 -4.783z"/></svg><svg class="m" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.992a10 10 0 1 0 9.236 13.838c.341 -.82 -.476 -1.644 -1.298 -1.31a6.5 6.5 0 0 1 -6.864 -10.787l.077 -.08c.551 -.63 .113 -1.653 -.758 -1.653h-.266l-.068 -.006l-.06 -.002z"/></svg></span></button>
   </div>
@@ -100,6 +100,8 @@ html{scroll-padding-top:72px}
 .hero .wrap{z-index:2}
 .htxt{max-width:min(620px,56%)}
 .hero h1{font-size:clamp(36px,5.6vw,62px)}
+.dom{display:inline-block;margin:0 0 18px;background:#0b0b0b;color:#fff;font-weight:800;font-size:clamp(18px,2.4vw,26px);line-height:1.1;padding:8px 16px;border-radius:14px;transform:rotate(-2deg);box-shadow:4px 4px 0 #fff;letter-spacing:-.01em;animation:su .5s ease-out both}
+.dom span{color:var(--gr)}
 .hero .sub{font-size:clamp(17px,1.8vw,19px);margin:14px 0 0;font-weight:600}
 .patto{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
 .patto li{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0b0b0b;border:2px solid #0b0b0b;border-radius:999px;padding:5px 13px 5px 9px;font-weight:800;font-size:14px;animation:su .5s ease-out both}
@@ -147,6 +149,7 @@ html{scroll-padding-top:72px}
   <svg class="deco palm1" viewBox="-40 -60 280 220" aria-hidden="true"><use href="#p-palm"/></svg>
   <div class="wrap">
     <div class="htxt">
+      <p class="dom">lagiungla<wbr>dellebollette<span>.it</span></p>
       <h1>Districati nella giungla delle bollette</h1>
       <p class="sub">Ogni notte controlliamo tutte le offerte pubblicate su ARERA e ti diciamo quanto si paga oggi, se è un buon prezzo e chi lo offre.</p>
       <ul class="patto"><li>Nessuno sponsor</li><li>Nessuna commissione</li><li>Dati ufficiali ARERA ogni notte</li></ul>
@@ -160,7 +163,27 @@ html{scroll-padding-top:72px}
 .cl .lead{font-size:18px;max-width:58ch;margin:10px 0 0}
 .cl .dio{right:-30px;top:10px;width:clamp(150px,18vw,230px)}
 .cl .dro{left:-40px;bottom:30px;width:150px;opacity:.95}
-.panel{margin-top:26px;padding:clamp(14px,2vw,22px);display:grid;gap:16px}
+.cl.band{overflow:clip}
+.clg{margin-top:26px;display:grid;gap:22px}
+@media(min-width:1000px){
+.clg{grid-template-columns:minmax(290px,30%) minmax(0,1fr);gap:28px;align-items:start}
+.clg .panel{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin}
+.clg .prow{flex-direction:column;align-items:stretch}
+.clg .seg.big{display:grid;width:100%}
+.clg .fld{flex:none}
+.clg .spieg{margin-top:0}
+.clg .of{padding:12px 16px;gap:4px 14px}
+.clg .rk{width:38px;height:38px;font-size:18px}
+.clg .vn{font-size:19px}
+.clg .pz b{font-size:clamp(24px,2.4vw,30px)}
+.clg .of .cta{min-height:40px;padding:0 14px}
+.clg .list{gap:12px}
+.clg .seg.big button{font-size:16px;padding:0 10px}
+.cl .dro{display:none}
+}
+.seg button{white-space:nowrap}
+@media(max-width:640px){.seg.big button{font-size:16px;padding:0 12px}}
+.panel{padding:clamp(14px,2vw,22px);display:grid;gap:16px}
 .prow{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end}
 .seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);position:relative;isolation:isolate}
 .seg .pill{position:absolute;top:0;bottom:0;left:0;width:calc(100% / var(--n,2));transform:translateX(calc(var(--i,0) * 100%));background:var(--bl);z-index:-1;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
@@ -222,6 +245,7 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
   <div class="wrap">
     <h2>La classifica di oggi</h2>
     <p class="lead">Dalla più conveniente in giù, calcolata sui tuoi consumi. Cambia i numeri se sai quanto consumi davvero: li trovi in bolletta.</p>
+    <div class="clg">
     <form class="panel box" id="form" autocomplete="off">
       <div class="prow">
         <div class="seg big" role="group" aria-label="Fornitura"><button type="button" id="t-luce" aria-pressed="true"><svg class="ic"><use href="#i-luce"/></svg>Luce</button><button type="button" id="t-gas" aria-pressed="false"><svg class="ic"><use href="#i-gas"/></svg>Gas</button></div>
@@ -247,11 +271,14 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
         <p class="hint">Li trovi nello "scontrino dell'energia" in bolletta, alla voce "spesa per vendita". Ti diciamo quanto risparmi.</p>
       </details>
     </form>
+    <div class="clm">
     <div class="spieg">
       <p id="spieg"></p>
       <div class="seg" role="group" aria-label="Mostra i prezzi"><button type="button" data-v="u" id="v-u" aria-pressed="true">€/kWh</button><button type="button" data-v="m" id="v-m" aria-pressed="false">Al mese</button><button type="button" data-v="a" id="v-a" aria-pressed="false">All'anno</button></div>
     </div>
     <div class="list" id="lista" aria-live="polite"></div>
+    </div>
+    </div>
   </div>
 </section>
 
