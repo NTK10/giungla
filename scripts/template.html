@@ -102,6 +102,8 @@ html{scroll-padding-top:72px}
 .hero h1{font-size:clamp(36px,5.6vw,62px)}
 .dom{display:inline-block;margin:0 0 18px;background:#0b0b0b;color:#fff;font-weight:800;font-size:clamp(18px,2.4vw,26px);line-height:1.1;padding:8px 16px;border-radius:14px;transform:rotate(-2deg);box-shadow:4px 4px 0 #fff;letter-spacing:-.01em;animation:su .5s ease-out both}
 .dom span{color:var(--gr)}
+.hero h1{line-height:1.2}
+.nome{background:#0b0b0b;color:#fff;padding:0 .16em .02em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero .sub{font-size:clamp(17px,1.8vw,19px);margin:14px 0 0;font-weight:600}
 .patto{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
 .patto li{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0b0b0b;border:2px solid #0b0b0b;border-radius:999px;padding:5px 13px 5px 9px;font-weight:800;font-size:14px;animation:su .5s ease-out both}
@@ -143,18 +145,38 @@ html{scroll-padding-top:72px}
 .hero .fern1{right:-30px;bottom:-30px;width:260px;color:#00804b;transform:scaleX(-1)}
 @media(max-width:760px){.giungla{width:118vw;right:-28vw;opacity:.6;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.3) 35%,#000 70%),linear-gradient(#000 30%,transparent 48%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.3) 35%,#000 70%),linear-gradient(#000 30%,transparent 48%)}.htxt{max-width:calc(100% - 90px)}.hero h1{font-size:32px}.hero .sub{font-size:16px}}
 @media(max-width:520px){.best{grid-template-columns:1fr}.best .cta{width:100%}}
+.hdots{display:none}
+@media(max-width:640px){
+.hero{padding-bottom:30px}
+.htxt{max-width:100%}
+.hero h1{font-size:30px}
+.hero .sub{font-size:15px;margin-top:10px}
+.dom{font-size:17px;margin-bottom:12px}
+.patto{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:14px;padding:2px 0}
+.patto::-webkit-scrollbar{display:none}
+.patto li{flex:none;font-size:13px;padding:4px 11px 4px 8px}
+.hcards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-top:20px;padding:0 max(5vw,16px) 12px 0;margin-right:calc(-1 * max(5vw,16px));scrollbar-width:none}
+.hcards::-webkit-scrollbar{display:none}
+.hc{flex:0 0 87%;scroll-snap-align:start;gap:10px}
+.vine{padding-top:38px}
+.best{margin-top:40px;padding-top:12px}
+.cap{font-size:13px}
+.hdots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.hdots button{border:2px solid #0b0b0b;background:#fff;color:#0b0b0b;font-weight:800;font-size:14px;min-height:36px;padding:0 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.hdots button.on{background:#0b0b0b;color:#fff}
+}
 </style>
 <section class="hero band" id="su">
   <div class="giungla" aria-hidden="true"></div>
   <svg class="deco palm1" viewBox="-40 -60 280 220" aria-hidden="true"><use href="#p-palm"/></svg>
   <div class="wrap">
     <div class="htxt">
-      <p class="dom">lagiungla<wbr>dellebollette<span>.it</span></p>
-      <h1>Districati nella giungla delle bollette</h1>
+      <h1>Districati nella <span class="nome">giungla delle bollette</span></h1>
       <p class="sub">Ogni notte controlliamo tutte le offerte pubblicate su ARERA e ti diciamo quanto si paga oggi, se è un buon prezzo e chi lo offre.</p>
       <ul class="patto"><li>Nessuno sponsor</li><li>Nessuna commissione</li><li>Dati ufficiali ARERA ogni notte</li></ul>
     </div>
     <div class="hcards" id="hcards"></div>
+    <div class="hdots" id="hdots" role="group" aria-label="Scegli luce o gas"><button type="button" data-h="0" class="on">Luce</button><button type="button" data-h="1">Gas</button></div>
   </div>
 </section>
 
@@ -237,7 +259,10 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
 .more button:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--sh)}
 .list details ul{margin:6px 0 0;padding-left:18px}
 .empty{padding:20px;border:2px dashed var(--line);border-radius:16px;color:var(--soft)}
-@media(max-width:640px){.of{grid-template-columns:auto minmax(0,1fr)}.pz{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ofb{grid-column:1/-1}.ofb .cta{width:100%}.cl .dio{width:96px;right:-18px;top:6px}.cl h2{padding-right:70px}}
+.cl .dro{display:none}
+.cons>summary{display:none}
+.consb{display:grid;gap:16px}
+@media(max-width:640px){.cl .lead{font-size:16px}.panel .seg.big{display:grid;width:100%}.cons>summary{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 12px;border:2px solid var(--line);border-radius:12px;font-weight:800;cursor:pointer;background:var(--card)}.cons .cs{margin-left:auto;padding-left:10px;font-weight:600;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.cons[open]>summary{margin-bottom:14px}.of{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;padding:12px 14px}.rk{width:34px;height:34px;font-size:16px}.vn{font-size:17px}.nm{font-size:13px}.pz b{font-size:22px}.pz span{font-size:11px;display:block;max-width:110px;line-height:1.2}.ofb{grid-column:1/-1}.ofb .lft{flex:1 1 100%}.ofb .cta{width:100%;min-height:44px}.cl .dio{width:96px;right:-18px;top:6px}.cl h2{padding-right:70px}}
 </style>
 <section class="band cl" id="classifica">
   <svg class="deco dio" viewBox="0 0 220 170" aria-hidden="true"><use href="#p-dio"/></svg>
@@ -251,6 +276,8 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
         <div class="seg big" role="group" aria-label="Fornitura"><button type="button" id="t-luce" aria-pressed="true"><svg class="ic"><use href="#i-luce"/></svg>Luce</button><button type="button" id="t-gas" aria-pressed="false"><svg class="ic"><use href="#i-gas"/></svg>Gas</button></div>
         <div class="seg big" role="group" aria-label="Tipo di prezzo"><button type="button" id="k-fisso" aria-pressed="true">Prezzo fisso</button><button type="button" id="k-variabile" aria-pressed="false">Variabile</button></div>
       </div>
+      <details class="cons" id="cons" open><summary><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg><span>Filtri</span><span class="cs" id="cons-s"></span></summary>
+      <div class="consb">
       <div class="prow">
         <div class="fld"><label for="kwh">Luce che usi in un anno (kWh)</label><input id="kwh" type="number" inputmode="numeric" min="100" max="10000" step="100" value="2700"></div>
         <div class="fld"><label for="smc">Gas che usi in un anno (Smc)</label><input id="smc" type="number" inputmode="numeric" min="50" max="5000" step="50" value="1400"></div>
@@ -269,6 +296,8 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
           <div class="fld"><label for="fg">Quota fissa gas (€/mese)</label><input id="fg" type="number" inputmode="decimal" step="0.01" min="0" placeholder="7"></div>
         </div>
         <p class="hint">Li trovi nello "scontrino dell'energia" in bolletta, alla voce "spesa per vendita". Ti diciamo quanto risparmi.</p>
+      </details>
+      </div>
       </details>
     </form>
     <div class="clm">
@@ -687,6 +716,7 @@ function render() {
   $('v-u').textContent = '€/' + u;
   ['u', 'm', 'a'].forEach(v => $('v-' + v).setAttribute('aria-pressed', S.v === v));
   const idx = m === 'luce' ? (pun !== null ? `PUN di ${mese(D.indici.pun.mese)}` : '') : (psv !== null ? `PSV di ${mese(D.indici.psv.mese)}` : '');
+  $('cons-s').textContent = `${eur(c.luce)} kWh · ${eur(c.gas)} Smc · ${(REG.find(r => r[0] === f.reg) || REG[0])[1]}${f.nopen ? ' · senza penale' : ''}`;
   $('spieg').innerHTML = `<b>${S.k === 'fisso' ? 'Prezzo bloccato' : 'Prezzo che segue il mercato'}, ${m === 'luce' ? 'luce' : 'gas'}, ${eur(c[m])} ${u} l'anno.</b> ${S.k === 'variabile' ? 'Stima con il ' + esc(idx) + '. ' : ''}Sono costi della sola vendita: tasse e oneri si aggiungono uguali con tutti.`;
   const fuori = x => !f.reg && x.regioni ? REG.filter(([v]) => v && !x.regioni.includes(v)).map(r => r[1]) : [];
   $('lista').innerHTML = L.length ? L.map((x, i) => card(x, i, m, att[m], fuori(x))).join('') : '<div class="empty">Nessuna offerta con questi filtri. Prova a togliere qualche filtro.</div>';
@@ -696,6 +726,13 @@ function render() {
   salva();
 }
 
+const mq = matchMedia('(max-width:640px)'), cons = $('cons');
+const piega = () => { cons.open = !mq.matches; };
+piega();
+mq.addEventListener('change', piega);
+const hc = $('hcards'), hd = [...document.querySelectorAll('#hdots button')];
+hc.addEventListener('scroll', () => { const k = Math.round(hc.scrollLeft / Math.max(1, hc.scrollWidth - hc.clientWidth)); hd.forEach((b, i) => b.classList.toggle('on', i === k)); }, {passive: true});
+hd.forEach((b, i) => b.addEventListener('click', () => hc.scrollTo({left: i ? hc.scrollWidth : 0, behavior: 'smooth'})));
 document.querySelectorAll('.seg').forEach(g => { g.insertAdjacentHTML('afterbegin', '<span class="pill" aria-hidden="true"></span>'); g.style.setProperty('--n', g.querySelectorAll('button').length); });
 $('cd').textContent = eur(D.cdispd, 4);
 $('agg').textContent = 'Dati del Portale Offerte del ' + dataIt(D.aggiornato) + ', aggiornati ogni notte.';
