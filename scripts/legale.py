@@ -1,0 +1,113 @@
+import html
+import json
+from pathlib import Path
+
+FONT = """@font-face{font-family:"Schibsted Grotesk";font-weight:400;font-display:swap;src:url(fonts/schibsted-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-weight:600;font-display:swap;src:url(fonts/schibsted-grotesk-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-weight:800;font-display:swap;src:url(fonts/schibsted-grotesk-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Chivo Mono";font-weight:600;font-display:swap;src:url(fonts/chivo-mono-latin-600-normal.woff2) format("woff2")}"""
+
+PAGINA = """<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titolo} | La giungla delle bollette</title>
+<meta name="description" content="{descr}">
+<link rel="canonical" href="https://lagiungladellebollette.it/{file}">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#00b66b">
+<style>
+{font}
+:root{{color-scheme:light dark;--bg:light-dark(#fff,#0c0d0d);--ink:light-dark(#0b0b0b,#f2f2f2);--soft:light-dark(#4d524f,#a8adab);--gr:#00b66b;--blk:light-dark(#3446f0,#8b97ff)}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}}
+a{{color:var(--blk)}}
+.top{{background:var(--gr);padding:12px max(5vw,16px);border-bottom:3px solid #0b0b0b}}
+.top a{{display:inline-flex;gap:12px;align-items:center;text-decoration:none;color:#0b0b0b;font-weight:800;font-size:20px;line-height:1.05}}
+.top svg{{width:48px;height:48px}}
+main{{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,60px) max(5vw,16px) 60px}}
+h1{{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 8px}}
+h2{{font-size:22px;line-height:1.2;margin:36px 0 8px}}
+.agg{{color:var(--soft);font-size:15px;margin:0 0 24px}}
+li{{margin:4px 0}}
+.ft{{background:#0b0b0b;color:#eee;font-size:14px;padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px}}
+.ft a{{color:#a9b3ff}}
+</style>
+</head>
+<body>
+<header class="top"><a href="./">{logo}<span>La giungla<br>delle bollette</span></a></header>
+<main>
+<h1>{titolo}</h1>
+<p class="agg">Ultimo aggiornamento: {data}</p>
+{corpo}
+</main>
+<footer class="ft">{piede}</footer>
+</body>
+</html>
+"""
+
+
+def config(root):
+    p = root / "scripts" / "legale.json"
+    c = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    mancanti = [k for k in ("titolare", "email") if not c.get(k)]
+    if mancanti:
+        print("ATTENZIONE: completa " + ", ".join(mancanti) + " in scripts/legale.json")
+    return {"titolare": c.get("titolare") or "[nome e cognome da inserire]", "email": c.get("email") or "[email da inserire]", "aggiornato": c.get("aggiornato", "15 dicembre 2026")}
+
+
+def piede(c):
+    e = html.escape(c["email"])
+    return f'<a href="./">Torna ai prezzi</a><a href="privacy.html">Privacy e cookie</a><a href="note-legali.html">Note legali</a><a href="mailto:{e}">Contatti</a>'
+
+
+def privacy(c):
+    t, e = html.escape(c["titolare"]), html.escape(c["email"])
+    return f"""<p>Questo sito è fatto per non raccogliere dati su di te. Qui trovi cosa succede quando lo visiti, in parole semplici. È l'informativa prevista dall'articolo 13 del Regolamento UE 2016/679 (GDPR).</p>
+<h2>Chi è il titolare</h2>
+<p>{t}, contattabile all'indirizzo <a href="mailto:{e}">{e}</a>.</p>
+<h2>Cosa non raccogliamo</h2>
+<ul><li>Non ci sono account, moduli o iscrizioni.</li><li>Non usiamo cookie di profilazione, pubblicità o pixel di tracciamento.</li><li>Non usiamo strumenti di statistica che ti identificano.</li><li>I caratteri tipografici sono ospitati sul sito stesso: la tua visita non viene comunicata a Google o ad altri servizi esterni.</li></ul>
+<h2>I dati tecnici della visita</h2>
+<p>Il sito è ospitato da GitHub Pages, servizio di GitHub, Inc. (Stati Uniti). Come ogni server web, GitHub registra l'indirizzo IP e i dati tecnici delle richieste per motivi di sicurezza e funzionamento del servizio. Noi non abbiamo accesso a questi registri. Il trasferimento verso gli Stati Uniti avviene secondo le garanzie descritte nella <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">informativa privacy di GitHub</a>. La base giuridica è il legittimo interesse a rendere il sito disponibile e sicuro.</p>
+<h2 id="cookie">Cookie e memoria del browser</h2>
+<p>Il sito non installa cookie. Per comodità salva nel tuo browser (con la funzione <i>localStorage</i>) le scelte che fai nella classifica: luce o gas, consumi, regione, filtri e, se li inserisci, i prezzi della tua bolletta. Questi dati restano solo sul tuo dispositivo e non vengono mai inviati a noi o ad altri.</p>
+<p>Si tratta di uno strumento tecnico usato solo per un servizio che hai chiesto tu, quindi secondo le Linee guida del Garante privacy su cookie e altri strumenti di tracciamento (10 giugno 2021) non serve il consenso né un banner. Puoi cancellare queste preferenze quando vuoi dalle impostazioni del browser, alla voce dati dei siti.</p>
+<h2>Link ai fornitori</h2>
+<p>I pulsanti "Vai all'offerta" portano ai siti dei fornitori di energia. Da lì valgono le loro informative privacy e i loro cookie, che non controlliamo. Nei link non aggiungiamo codici di tracciamento o di affiliazione.</p>
+<h2>I tuoi diritti</h2>
+<p>Puoi chiedere in ogni momento accesso, rettifica, cancellazione, limitazione od opposizione al trattamento (articoli 15 a 22 del GDPR) scrivendo a <a href="mailto:{e}">{e}</a>. Se ritieni che i tuoi dati siano trattati in modo non corretto puoi presentare reclamo al <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+<h2>Modifiche</h2>
+<p>Se in futuro aggiungeremo statistiche, una newsletter o spazi sponsor, questa pagina verrà aggiornata prima di attivarli.</p>"""
+
+
+def note(c):
+    e = html.escape(c["email"])
+    return f"""<h2>Cos'è questo sito</h2>
+<p>La giungla delle bollette è un comparatore gratuito e indipendente delle offerte di luce e gas del mercato libero per i clienti domestici. Ha solo uno scopo informativo: non vendiamo energia, non siamo intermediari e nessun contratto passa da qui. Non è una consulenza.</p>
+<h2>Da dove vengono i dati</h2>
+<p>Le offerte vengono dagli open data del <a href="https://www.ilportaleofferte.it/" rel="noopener">Portale Offerte</a>, gestito da Acquirente Unico per conto di ARERA, dove i venditori sono obbligati a pubblicarle. I prezzi all'ingrosso (PUN e PSV) vengono dalle pubblicazioni di ARERA e GME. Li scarichiamo ed elaboriamo automaticamente ogni notte.</p>
+<p>I dati li dichiarano i venditori e possono contenere errori, ritardi o condizioni non riportate. Il calcolo del prezzo reale è nostro e comprende solo prezzo dell'energia e quota fissa del venditore: trasporto, oneri, accise e IVA sono esclusi perché uguali per tutti. Prima di firmare controlla sempre prezzo, durata e penali nella scheda sintetica e nelle condizioni del fornitore.</p>
+<h2>Indipendenza</h2>
+<p>L'ordine della classifica dipende solo dal prezzo calcolato. Nessun fornitore paga per comparire o per stare più in alto e i link non contengono codici di affiliazione. Se un giorno ci saranno spazi sponsor, saranno sempre indicati come tali, separati dalla classifica e senza effetto sull'ordine delle offerte.</p>
+<h2>Responsabilità</h2>
+<p>Facciamo il possibile perché i dati siano corretti e aggiornati, ma non possiamo garantirlo. Non rispondiamo di decisioni prese solo sulla base di questo sito, né dei contenuti dei siti esterni a cui rimandiamo. Nomi e marchi dei fornitori appartengono ai rispettivi titolari e sono citati solo per identificare le offerte.</p>
+<h2>Riutilizzo</h2>
+<p>I dati elaborati sono scaricabili in <a href="dati.json">formato JSON</a>. Se li riutilizzi, cita come fonte ARERA, Portale Offerte, e questo sito.</p>
+<h2>Contatti</h2>
+<p>Per segnalare un errore in un'offerta o per qualsiasi domanda scrivi a <a href="mailto:{e}">{e}</a>.</p>"""
+
+
+def genera(root, site, logo):
+    c = config(root)
+    fd = site / "fonts"
+    fd.mkdir(parents=True, exist_ok=True)
+    for f in (root / "scripts" / "fonts").glob("*.woff2"):
+        (fd / f.name).write_bytes(f.read_bytes())
+    for file, titolo, descr, corpo in (
+        ("privacy.html", "Privacy e cookie", "Come La giungla delle bollette tratta i dati: niente account, niente cookie, niente tracciamento.", privacy(c)),
+        ("note-legali.html", "Note legali", "Fonte dei dati, metodo di calcolo, indipendenza e responsabilità di La giungla delle bollette.", note(c)),
+    ):
+        (site / file).write_text(PAGINA.format(titolo=titolo, descr=descr, file=file, font=FONT, logo=logo, data=c["aggiornato"], corpo=corpo, piede=piede(c)), encoding="utf-8")
+    return c

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="Comparatore indipendente e simpatico delle offerte luce e gas per le famiglie italiane, basato sugli open data ufficiali ARERA e aggiornato ogni notte. Su una giungla verde con un grande tucano diffidente, due pannelli a palette in stile aeroporto mostrano il prezzo di oggi per luce e gas su una liana che separa il buon prezzo dal caro, con l'offerta migliore. Sotto, una classifica chiara tra piante carnivore illustrate, felci e foglie di palma.">
+__HEAD__
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+__FONT__
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0d0d);--ink:light-dark(#0b0b0b,#f2f2f2);--soft:light-dark(#4d524f,#a8adab);--gr:#00b66b;--grd:#00804b;--grk:light-dark(#007a48,#2fd68f);--grp:light-dark(#e3f8ee,#0d2419);--bl:#495cff;--blk:light-dark(#3446f0,#8b97ff);--blp:light-dark(#eef0ff,#161a3a);--line:light-dark(#0b0b0b,#4a4e4c);--card:light-dark(#fff,#151717);--sh:light-dark(#0b0b0b,#000);--red:light-dark(#d62850,#ff7d97)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative;overflow:hidden}
+.wrap{max-width:1240px;margin:0 auto;position:relative;z-index:1}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+a{color:var(--blk)}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.ic{width:1em;height:1em;flex:none;vertical-align:-.12em}
+summary{list-style:none;gap:8px}summary::-webkit-details-marker{display:none}
+.chev{width:24px;height:24px;flex:none;color:var(--bl);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+details[open]>summary .chev{transform:rotate(180deg)}
+details[open]>:not(summary){animation:su .3s ease-out both}
+@keyframes su{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cresci{from{width:0}}
+@keyframes guarda{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.8deg)}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-padding-top:72px}
+.deco{position:absolute;pointer-events:none;z-index:0}
+.box{background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--sh)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:12px;background:var(--bl);color:#fff;font-weight:800;text-decoration:none;border:2px solid #0b0b0b;white-space:nowrap}
+.cta{transition:transform .15s,box-shadow .15s,background .15s}
+.cta:hover{background:#3446f0;transform:translate(-2px,-2px);box-shadow:3px 3px 0 #0b0b0b}
+.cta:active{transform:translate(1px,1px);box-shadow:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-luce" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2l.018 .001l.016 .001l.083 .005l.011 .002h.011l.038 .009l.052 .008l.016 .006l.011 .001l.029 .011l.052 .014l.019 .009l.015 .004l.028 .014l.04 .017l.021 .012l.022 .01l.023 .015l.031 .017l.034 .024l.018 .011l.013 .012l.024 .017l.038 .034l.022 .017l.008 .01l.014 .012l.036 .041l.026 .027l.006 .009c.12 .147 .196 .322 .218 .513l.001 .012l.002 .041l.004 .064v6h5a1 1 0 0 1 .868 1.497l-.06 .091l-8 11c-.568 .783 -1.808 .38 -1.808 -.588v-6h-5a1 1 0 0 1 -.868 -1.497l.06 -.091l8 -11l.01 -.013l.018 -.024l.033 -.038l.018 -.022l.009 -.008l.013 -.014l.04 -.036l.028 -.026l.008 -.006a1 1 0 0 1 .402 -.199l.011 -.001l.027 -.005l.074 -.013l.011 -.001l.041 -.002z"/></symbol>
+  <symbol id="i-gas" viewBox="0 0 24 24"><path fill="currentColor" d="M10 2c0 -.88 1.056 -1.331 1.692 -.722c1.958 1.876 3.096 5.995 1.75 9.12l-.08 .174l.012 .003c.625 .133 1.203 -.43 2.303 -2.173l.14 -.224a1 1 0 0 1 1.582 -.153c1.334 1.435 2.601 4.377 2.601 6.27c0 4.265 -3.591 7.705 -8 7.705s-8 -3.44 -8 -7.706c0 -2.252 1.022 -4.716 2.632 -6.301l.605 -.589c.241 -.236 .434 -.43 .618 -.624c1.43 -1.512 2.145 -2.924 2.145 -4.78"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c-.218 0 -.432 .002 -.642 .005l-.616 .017l-.299 .013l-.579 .034l-.553 .046c-4.785 .464 -6.732 2.411 -7.196 7.196l-.046 .553l-.034 .579c-.005 .098 -.01 .198 -.013 .299l-.017 .616l-.004 .318l-.001 .324c0 .218 .002 .432 .005 .642l.017 .616l.013 .299l.034 .579l.046 .553c.464 4.785 2.411 6.732 7.196 7.196l.553 .046l.579 .034c.098 .005 .198 .01 .299 .013l.616 .017l.642 .005l.642 -.005l.616 -.017l.299 -.013l.579 -.034l.553 -.046c4.785 -.464 6.732 -2.411 7.196 -7.196l.046 -.553l.034 -.579c.005 -.098 .01 -.198 .013 -.299l.017 -.616l.005 -.642l-.005 -.642l-.017 -.616l-.013 -.299l-.034 -.579l-.046 -.553c-.464 -4.785 -2.411 -6.732 -7.196 -7.196l-.553 -.046l-.579 -.034a28.058 28.058 0 0 0 -.299 -.013l-.616 -.017l-.318 -.004l-.324 -.001zm-3.707 8.293a1 1 0 0 1 1.32 -.083l.094 .083l2.293 2.292l2.293 -2.292a1 1 0 0 1 1.32 -.083l.094 .083a1 1 0 0 1 .083 1.32l-.083 .094l-3 3a1 1 0 0 1 -1.32 .083l-.094 -.083l-3 -3a1 1 0 0 1 0 -1.414z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 40 24"><path fill="currentColor" d="M2 12C10 1 28 0 38 12 28 24 10 23 2 12z"/></symbol>
+  __PIANTE__
+</svg>
+
+<style>
+.top{padding-block:12px;background:var(--gr);color:#0b0b0b;overflow:visible;position:sticky;top:0;z-index:50;transition:padding .25s,box-shadow .25s}
+.top.small{padding-block:6px;box-shadow:0 3px 0 #0b0b0b}
+.top.small .logo svg{width:38px;height:38px}
+.top.small .logo{font-size:16px}
+.top nav a{border-bottom:3px solid transparent;transition:border-color .2s}
+.top nav a.on{border-bottom-color:#0b0b0b}
+@media(max-width:640px){header.top .wrap{flex-wrap:nowrap}header.top nav{flex-wrap:nowrap;overflow-x:auto;gap:0 14px;font-size:14px;scrollbar-width:none;flex:1;justify-content:flex-start}header.top nav a{white-space:nowrap;flex:none}header.top.small .logo span{display:none}header.top .logo{font-size:15px}header.top .logo svg{width:40px;height:40px}}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.logo{display:flex;gap:12px;align-items:center;text-decoration:none;color:#0b0b0b;font-weight:800;font-size:clamp(18px,2.4vw,22px);line-height:1.05}
+.logo svg{width:54px;height:54px;flex:none;transition:width .25s,height .25s}
+.logo{transition:font-size .25s}
+.top nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.top nav a{color:#0b0b0b;text-decoration:none;font-weight:600;padding:10px 0}
+.top nav a:hover{text-decoration:underline}
+</style>
+<header class="top band">
+  <div class="wrap">
+    <a class="logo" href="#su">__LOGO__<span>La giungla<br>delle bollette</span></a>
+    <nav aria-label="Sezioni"><a href="#classifica">Classifica</a><a href="#mercato">Fisso o variabile</a><a href="#andamento">Andamento</a><a href="#come">Come funziona</a></nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--gr);color:#0b0b0b;padding-top:clamp(18px,3vw,40px);padding-bottom:clamp(48px,7vw,96px)}
+.hero{overflow:hidden}
+.giungla{position:absolute;top:0;right:0;width:min(64vw,980px);aspect-ratio:1;z-index:0;pointer-events:none;background:url(giungla.svg) right top/100% auto no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 30%,#000 62%),linear-gradient(#000 42%,transparent 66%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 30%,#000 62%),linear-gradient(#000 42%,transparent 66%);mask-composite:intersect;transform-origin:100% 0;animation:fruscio 14s ease-in-out infinite}
+@keyframes fruscio{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(-.8deg) scale(1.015)}}
+.hero .wrap{z-index:2}
+.htxt{max-width:min(620px,56%)}
+.hero h1{font-size:clamp(36px,5.6vw,62px)}
+.hero .sub{font-size:clamp(17px,1.8vw,19px);margin:14px 0 0;font-weight:600}
+.patto{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.patto li{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0b0b0b;border:2px solid #0b0b0b;border-radius:999px;padding:5px 13px 5px 9px;font-weight:800;font-size:14px;animation:su .5s ease-out both}
+.patto li::before{content:"";width:16px;height:16px;border-radius:6px;background:var(--gr) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%230b0b0b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;border:1.5px solid #0b0b0b}
+.patto li:nth-child(2){animation-delay:.08s}.patto li:nth-child(3){animation-delay:.16s}
+.hcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(26px,4vw,48px)}
+.hc{background:#fff;color:#0b0b0b;border:3px solid #0b0b0b;border-radius:22px;padding:clamp(16px,2.4vw,26px);box-shadow:6px 6px 0 #0b0b0b;display:grid;gap:14px;animation:su .5s ease-out both}
+.hc+.hc{animation-delay:.12s}
+.hh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hh h2{font-size:26px;display:flex;align-items:center;gap:8px}
+.hh h2 .ic{width:30px;height:30px;color:var(--bl)}
+.verd{font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px;border:2px solid #0b0b0b}
+.verd.v1,.verd.v2{background:var(--gr)}.verd.v3{background:#fff}.verd.v4{background:#0b0b0b;color:#fff}
+.big{display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 12px}
+.big .u{font-weight:800;font-size:clamp(20px,2.4vw,26px);padding-bottom:6px}
+.fl{display:inline-flex;gap:4px;font-size:clamp(34px,5vw,54px);perspective:300px}
+.fl i{font:600 1em/1 "Chivo Mono",ui-monospace,monospace;font-style:normal;color:#fff;background:linear-gradient(#2b2e2d 50%,#1a1c1b 50%);border-radius:7px;width:1em;height:1.38em;display:inline-grid;place-items:center;position:relative;box-shadow:inset 0 -2px 0 #000}
+.fl i::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#000}
+.fl i.p{width:.42em;background:none;box-shadow:none;color:#0b0b0b}.fl i.p::after{display:none}
+.fl i.f{animation:flip .16s ease-in}
+@keyframes flip{0%{transform:rotateX(80deg)}100%{transform:rotateX(0)}}
+.cap{font-size:14px;color:#444;margin-top:-6px}
+.vine{position:relative;margin:6px 0 4px;padding-top:44px}
+.vine .tr{height:16px;border-radius:999px;border:2px solid #0b0b0b;background:linear-gradient(90deg,var(--gr) 0 var(--t),#0b0b0b var(--t) 100%);position:relative}
+.vine .lf{position:absolute;top:-9px;width:26px;height:16px;color:var(--grd)}
+.vine .th{position:absolute;top:30px;bottom:-26px;width:3px;background:var(--bl);left:var(--t);transform:translateX(-50%)}
+.vine .thl{position:absolute;left:var(--t);bottom:-48px;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;color:#3446f0}
+.vine .pin{position:absolute;top:0;left:var(--p);transform:translateX(-50%);background:var(--bl);color:#fff;font-weight:800;font-size:14px;padding:4px 10px;border-radius:10px;white-space:nowrap;transition:left .5s}
+.vine .pin::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:7px solid transparent;border-bottom:0;border-top-color:var(--bl)}
+.best{border-top:2px dashed #0b0b0b;padding-top:14px;margin-top:30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.best .k{font-size:13px;font-weight:600;color:#444;grid-column:1/-1}
+.best b{font-size:21px;line-height:1.15;display:block}
+.best small{font-size:14px;color:#444;display:block}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:600;border:1.5px solid #0b0b0b;border-radius:999px;padding:2px 10px;background:#fff;color:#0b0b0b}
+.chip.ok{background:var(--gr)}.chip.ko{background:#0b0b0b;color:#fff}
+.hero .palm1{left:-60px;bottom:-40px;width:340px;color:#00804b;transform:rotate(-8deg)}
+.hero .fern1{right:-30px;bottom:-30px;width:260px;color:#00804b;transform:scaleX(-1)}
+@media(max-width:760px){.giungla{width:118vw;right:-28vw;opacity:.6;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.3) 35%,#000 70%),linear-gradient(#000 30%,transparent 48%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.3) 35%,#000 70%),linear-gradient(#000 30%,transparent 48%)}.htxt{max-width:calc(100% - 90px)}.hero h1{font-size:32px}.hero .sub{font-size:16px}}
+@media(max-width:520px){.best{grid-template-columns:1fr}.best .cta{width:100%}}
+</style>
+<section class="hero band" id="su">
+  <div class="giungla" aria-hidden="true"></div>
+  <svg class="deco palm1" viewBox="-40 -60 280 220" aria-hidden="true"><use href="#p-palm"/></svg>
+  <div class="wrap">
+    <div class="htxt">
+      <h1>Districati nella giungla delle bollette</h1>
+      <p class="sub">Ogni notte controlliamo tutte le offerte pubblicate su ARERA e ti diciamo quanto si paga oggi, se è un buon prezzo e chi lo offre.</p>
+      <ul class="patto"><li>Nessuno sponsor</li><li>Nessuna commissione</li><li>Dati ufficiali ARERA ogni notte</li></ul>
+    </div>
+    <div class="hcards" id="hcards"></div>
+  </div>
+</section>
+
+<style>
+.cl h2{font-size:clamp(30px,4vw,46px)}
+.cl .lead{font-size:18px;max-width:58ch;margin:10px 0 0}
+.cl .dio{right:-30px;top:10px;width:clamp(150px,18vw,230px)}
+.cl .dro{left:-40px;bottom:30px;width:150px;opacity:.95}
+.panel{margin-top:26px;padding:clamp(14px,2vw,22px);display:grid;gap:16px}
+.prow{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);position:relative;isolation:isolate}
+.seg .pill{position:absolute;top:0;bottom:0;left:0;width:calc(100% / var(--n,2));transform:translateX(calc(var(--i,0) * 100%));background:var(--bl);z-index:-1;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.seg button{border:0;background:none;color:var(--ink);font-weight:600;padding:0 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:color .25s}
+
+.seg button[aria-pressed=true]{color:#fff}
+.seg button:active{transform:scale(.96)}
+.seg.big button{font-size:18px;font-weight:800;padding:0 22px;min-height:52px}
+.fld label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.fld input,.fld select{font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+.fld{flex:1 1 170px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.chk input{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:0;flex:none;border:2.5px solid var(--line);border-radius:38%;background:var(--card);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.chk input::after{content:"";width:11px;height:6px;border:3px solid #fff;border-top:0;border-right:0;margin-top:-3px;transform:rotate(-45deg) scale(0);transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+.chk input:checked{background:var(--bl);border-color:#0b0b0b}
+.chk input:checked::after{transform:rotate(-45deg) scale(1)}
+.chk input:active{transform:scale(.88)}
+details.altri summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--blk)}
+details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] summary:hover .chev{transform:rotate(180deg) translateY(2px)}
+.altrig{display:flex;flex-wrap:wrap;gap:4px 22px}
+.miogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px 16px;margin-top:8px;width:100%}
+.hint{font-size:13px;color:var(--soft);margin:4px 0 0}
+.spieg{margin:26px 0 6px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.spieg p{margin:0;font-size:16px;max-width:70ch}
+.spieg b{font-weight:800}
+.list{display:grid;gap:16px;margin-top:12px}
+.of{animation:su .4s ease-out both;animation-delay:calc(var(--d,0) * 60ms);transition:transform .2s,box-shadow .2s}
+.of:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--sh)}.of.n1:hover{box-shadow:8px 8px 0 var(--gr)}
+.of{padding:clamp(12px,1.6vw,16px) clamp(14px,2vw,20px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.of.n1{border-color:var(--gr);box-shadow:6px 6px 0 var(--gr)}
+.rk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;background:var(--grp);color:var(--grk);border:2px solid var(--line)}
+.of.n1 .rk{background:var(--gr);color:#0b0b0b}
+.vn{font-weight:800;font-size:21px;line-height:1.15}
+.nm{color:var(--soft);font-size:14px;overflow-wrap:anywhere;line-height:1.3}
+.pz{text-align:right}
+.pz b{font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.05;display:block;white-space:nowrap}
+.pz span{font-size:13px;color:var(--soft)}
+.ofb{grid-column:2/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.tg{font-size:13px;font-weight:600;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tg.ok{background:var(--gr);border-color:#0b0b0b;color:#0b0b0b}
+.tg.ko{background:var(--ink);color:var(--bg)}
+.tg.sv{background:var(--blp);border-color:var(--bl);color:var(--blk)}
+.tg.sv.neg{background:none;border-color:var(--red);color:var(--red)}
+.list details{font-size:14px;color:var(--soft)}
+.list details[open]{flex-basis:100%}
+.list details summary{cursor:pointer;font-weight:600;color:var(--blk);min-height:32px;display:inline-flex;align-items:center}
+.ofb .lft{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;flex:1 1 300px}
+.more{margin-top:16px;display:flex;justify-content:center}
+.more button{min-height:46px;padding:0 20px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.more button:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--sh)}
+.list details ul{margin:6px 0 0;padding-left:18px}
+.empty{padding:20px;border:2px dashed var(--line);border-radius:16px;color:var(--soft)}
+@media(max-width:640px){.of{grid-template-columns:auto minmax(0,1fr)}.pz{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ofb{grid-column:1/-1}.ofb .cta{width:100%}.cl .dio{width:96px;right:-18px;top:6px}.cl h2{padding-right:70px}}
+</style>
+<section class="band cl" id="classifica">
+  <svg class="deco dio" viewBox="0 0 220 170" aria-hidden="true"><use href="#p-dio"/></svg>
+  <svg class="deco dro" viewBox="0 0 150 190" aria-hidden="true"><use href="#p-dro"/></svg>
+  <div class="wrap">
+    <h2>La classifica di oggi</h2>
+    <p class="lead">Dalla più conveniente in giù, calcolata sui tuoi consumi. Cambia i numeri se sai quanto consumi davvero: li trovi in bolletta.</p>
+    <form class="panel box" id="form" autocomplete="off">
+      <div class="prow">
+        <div class="seg big" role="group" aria-label="Fornitura"><button type="button" id="t-luce" aria-pressed="true"><svg class="ic"><use href="#i-luce"/></svg>Luce</button><button type="button" id="t-gas" aria-pressed="false"><svg class="ic"><use href="#i-gas"/></svg>Gas</button></div>
+        <div class="seg big" role="group" aria-label="Tipo di prezzo"><button type="button" id="k-fisso" aria-pressed="true">Prezzo fisso</button><button type="button" id="k-variabile" aria-pressed="false">Variabile</button></div>
+      </div>
+      <div class="prow">
+        <div class="fld"><label for="kwh">Luce che usi in un anno (kWh)</label><input id="kwh" type="number" inputmode="numeric" min="100" max="10000" step="100" value="2700"></div>
+        <div class="fld"><label for="smc">Gas che usi in un anno (Smc)</label><input id="smc" type="number" inputmode="numeric" min="50" max="5000" step="50" value="1400"></div>
+        <div class="fld"><label for="reg">Dove abiti</label><select id="reg"></select></div>
+        <label class="chk"><input type="checkbox" id="nopen" checked> Senza penale di uscita</label>
+      </div>
+      <details class="altri" id="altri"><summary><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>Altri filtri e confronto con la tua bolletta</summary>
+        <div class="altrig">
+          <label class="chk"><input type="checkbox" id="online"> Solo attivabili online</label>
+          <label class="chk"><input type="checkbox" id="unoperv" checked> Un'offerta per fornitore</label>
+        </div>
+        <div class="miogrid">
+          <div class="fld"><label for="pl">La tua luce (€/kWh)</label><input id="pl" type="number" inputmode="decimal" step="0.001" min="0" placeholder="0,29"></div>
+          <div class="fld"><label for="fl">Quota fissa luce (€/mese)</label><input id="fl" type="number" inputmode="decimal" step="0.01" min="0" placeholder="6"></div>
+          <div class="fld"><label for="pg">Il tuo gas (€/Smc)</label><input id="pg" type="number" inputmode="decimal" step="0.001" min="0" placeholder="1,07"></div>
+          <div class="fld"><label for="fg">Quota fissa gas (€/mese)</label><input id="fg" type="number" inputmode="decimal" step="0.01" min="0" placeholder="7"></div>
+        </div>
+        <p class="hint">Li trovi nello "scontrino dell'energia" in bolletta, alla voce "spesa per vendita". Ti diciamo quanto risparmi.</p>
+      </details>
+    </form>
+    <div class="spieg">
+      <p id="spieg"></p>
+      <div class="seg" role="group" aria-label="Mostra i prezzi"><button type="button" data-v="u" id="v-u" aria-pressed="true">€/kWh</button><button type="button" data-v="m" id="v-m" aria-pressed="false">Al mese</button><button type="button" data-v="a" id="v-a" aria-pressed="false">All'anno</button></div>
+    </div>
+    <div class="list" id="lista" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.mk{background:var(--bl);color:#fff}
+.mk h2{font-size:clamp(28px,4vw,44px);max-width:22ch}
+.mk .lead{font-size:18px;max-width:60ch;margin:12px 0 0}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px;margin-top:26px}
+.cb{background:#fff;color:#0b0b0b;border:3px solid #0b0b0b;border-radius:20px;box-shadow:6px 6px 0 #0b0b0b;padding:20px}
+.cb h3{font-size:22px;display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.cb h3 .ic{color:var(--bl)}
+.br{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:6px 12px;align-items:center;margin:10px 0}
+.br .lb{font-size:14px;font-weight:600;line-height:1.2}
+.br .tk{height:34px;border-radius:8px;background:#eef0ff;position:relative;overflow:hidden}
+.br .tk i{animation:cresci .9s cubic-bezier(.2,.8,.2,1) both;position:absolute;inset:0 auto 0 0;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-style:normal;font-weight:800;font-size:15px;white-space:nowrap}
+.br.a i{background:#0b0b0b;color:#fff}.br.b i{background:var(--gr);color:#0b0b0b}
+.cb p{margin:12px 0 0;font-size:15px}
+.mk .nep{right:-10px;bottom:-30px;width:clamp(120px,14vw,180px)}
+</style>
+<section class="mk band" id="mercato">
+  <svg class="deco nep" viewBox="0 0 130 210" aria-hidden="true"><use href="#p-nep"/></svg>
+  <div class="wrap">
+    <h2 id="mk-titolo">Fisso o variabile?</h2>
+    <p class="lead" id="mk-lead"></p>
+    <div class="cmp" id="mk-cmp"></div>
+  </div>
+</section>
+
+<style>
+.an h2{font-size:clamp(28px,4vw,44px)}
+.an .lead{font-size:18px;max-width:62ch;margin:12px 0 0}
+.an .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px;margin-top:22px}
+.ch{padding:18px 18px 10px;position:relative}
+.ch .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px}
+.ch h3{font-size:22px;display:flex;gap:8px;align-items:center}
+.ch h3 .ic{color:var(--bl)}
+.ch .now{font-size:15px;font-weight:600}
+.ch .now b{font-size:24px;font-weight:800}
+.ch .var{font-size:14px;font-weight:800;margin-left:6px}
+.ch .var.giu{color:var(--grk)}.ch .var.su{color:var(--red)}
+.ch svg.g{display:block;width:100%;height:260px;margin-top:8px;overflow:visible;touch-action:pan-y}
+.ch .ax{font-size:12px;fill:var(--soft)}
+.ch .gl{stroke:var(--line);stroke-opacity:.15}
+.ch .vine{fill:none;stroke:var(--grd);stroke-width:5;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:traccia 1.2s ease-out forwards}
+@keyframes traccia{to{stroke-dashoffset:0}}
+.ch .lf{fill:var(--gr);stroke:var(--grd);stroke-width:1;opacity:0;transform-origin:0 0;animation:spunta .4s ease-out forwards}
+@keyframes spunta{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.ch .idx{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 5;opacity:.7}
+.ch .vine.v2{stroke:var(--ink);stroke-width:3.5;opacity:.85}
+.ch .lf.lf2{fill:var(--ink);stroke:none;opacity:0}
+.ch .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:5px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-120%);opacity:0;transition:opacity .15s}
+.ch .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:600;color:var(--ink);margin:8px 0 4px}
+.ch .leg span{display:inline-flex;align-items:center;gap:7px}
+.ch .leg i{display:inline-block;width:26px;height:0;border-top:5px solid var(--grd);border-radius:4px;flex:none}
+.ch .leg i.n{border-top:4px solid var(--ink);opacity:.85}
+.ch .leg i.d{border-top:2.5px dashed var(--ink);opacity:.7}
+.ch .leg i.o{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;background:var(--bl)}
+.es{font-size:14px;font-weight:600;background:var(--blp);border:2px dashed var(--bl);border-radius:12px;padding:8px 12px;margin:16px 0 0;max-width:80ch}
+.an .fern3{right:-40px;top:-20px;width:220px;color:var(--grp);transform:rotate(160deg)}
+</style>
+<section class="band an" id="andamento">
+  <svg class="deco fern3" viewBox="-20 -20 200 190" aria-hidden="true"><use href="#p-fern"/></svg>
+  <div class="wrap">
+    <div class="hd">
+      <div><h2>Come cambiano i prezzi</h2><p class="lead">Il prezzo fisso più conveniente di ogni giorno, quota fissa compresa, per una famiglia media: 2.700 kWh di luce e 1.400 Smc di gas all'anno.</p></div>
+      <div class="seg" role="group" aria-label="Periodo"><button type="button" data-r="settimana" aria-pressed="false">Settimana</button><button type="button" data-r="mese" aria-pressed="true">Mese</button><button type="button" data-r="anno" aria-pressed="false">Anno</button></div>
+    </div>
+    <p class="es" id="esempio" hidden>Anteprima con dati di esempio: il grafico vero si riempie con i prezzi reali dal primo aggiornamento automatico.</p>
+    <div class="charts">
+      <div class="ch box" id="ch-luce"><div class="t"><h3><svg class="ic"><use href="#i-luce"/></svg>Luce</h3><span class="now"></span></div><div class="leg"></div><svg class="g" role="img"></svg><div class="tip"></div></div>
+      <div class="ch box" id="ch-gas"><div class="t"><h3><svg class="ic"><use href="#i-gas"/></svg>Gas</h3><span class="now"></span></div><div class="leg"></div><svg class="g" role="img"></svg><div class="tip"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cm h2{font-size:clamp(28px,4vw,44px)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:26px}
+.stp{padding:22px;display:grid;gap:8px;align-content:start}
+.stp svg{width:84px;height:84px}
+.stp h3{font-size:21px}
+.stp p{margin:0;color:var(--soft)}
+.det{margin-top:26px;padding:18px 22px}
+.det summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44px;display:flex;align-items:center}
+.det .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 40px}
+.det h4{font-size:16px;margin:14px 0 4px}
+.det p{margin:0 0 8px;max-width:68ch}
+.ex{display:grid;gap:6px;margin-top:6px}
+.ex div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.sl{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:4px;font-size:13px;margin-top:8px}
+.sl span{padding:4px 6px;border-radius:6px;text-align:center}
+.sl .a{background:var(--gr);color:#0b0b0b}.sl .b{background:light-dark(#bdeed7,#174a33)}.sl .c{background:var(--card);border:1px solid var(--line)}.sl .d{background:var(--ink);color:var(--bg)}
+.cm .palm2{left:-80px;top:20px;width:260px;color:var(--grp);transform:rotate(200deg)}
+</style>
+<section class="band cm" id="come">
+  <svg class="deco palm2" viewBox="-40 -60 280 220" aria-hidden="true"><use href="#p-palm"/></svg>
+  <div class="wrap">
+    <h2>Come funziona</h2>
+    <div class="steps">
+      <div class="stp box"><svg viewBox="0 0 150 230" aria-hidden="true"><use href="#p-sar"/></svg><h3>Raccogliamo tutto</h3><p>Ogni notte scarichiamo dal Portale Offerte di ARERA tutte le offerte che i fornitori sono obbligati a pubblicare. Oggi sono <b id="n-tot"></b>.</p></div>
+      <div class="stp box"><svg viewBox="0 0 220 170" aria-hidden="true"><use href="#p-dio"/></svg><h3>Evitiamo le piante carnivore</h3><p>Togliamo le offerte con trappole o condizioni: riservate a soci, legate ad altri servizi, con prezzi che salgono dopo pochi mesi. Ne restano <b id="n-ok"></b> confrontabili.</p></div>
+      <div class="stp box"><svg viewBox="0 0 130 210" aria-hidden="true"><use href="#p-nep"/></svg><h3>Ti diamo il prezzo vero</h3><p>Sommiamo prezzo e quota fissa sui tuoi consumi e mettiamo in fila le offerte. Nessuno ci paga per stare in cima.</p></div>
+    </div>
+    <details class="det box"><summary><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>Il calcolo nel dettaglio</summary>
+      <div class="g">
+        <div>
+          <h4>Che prezzi vedi</h4>
+          <p>Solo la "spesa per vendita" della bolletta: prezzo dell'energia e quota fissa, con gli sconti automatici come domiciliazione o bolletta online. Rete, oneri, accise e IVA li paghi uguali con qualsiasi fornitore.</p>
+          <p>Il prezzo reale è il prezzo dell'energia più la quota fissa divisa per i tuoi consumi. Al mese e all'anno includono per la luce il dispacciamento regolato (<span id="cd"></span> €/kWh), uguale per tutti. Per le offerte a fasce usiamo il profilo ARERA: 33% F1, 31% F2, 36% F3. Le variabili sono stimate con l'ultimo PUN o PSV mensile.</p>
+          <h4>Quando un prezzo è buono</h4>
+          <p>Riferimenti per il prezzo reale delle offerte fisse, in base ai prezzi tra il 2023 e il 2026.</p>
+          <div class="sl"><b></b><span class="a">Ottimo</span><span class="b">Buono</span><span class="c">Nella media</span><span class="d">Caro</span><b>Luce €/kWh</b><span class="a">sotto 0,15</span><span class="b">0,15 a 0,18</span><span class="c">0,18 a 0,21</span><span class="d">sopra 0,21</span><b>Gas €/Smc</b><span class="a">sotto 0,52</span><span class="b">0,52 a 0,68</span><span class="c">0,68 a 0,83</span><span class="d">sopra 0,83</span></div>
+        </div>
+        <div>
+          <h4>Cosa lasciamo fuori oggi</h4>
+          <div class="ex" id="esclusi"></div>
+          <h4>Prima di firmare</h4>
+          <p>Controlla sempre prezzo, durata e penale nella scheda sintetica del fornitore. I dati li dichiarano i venditori e le offerte cambiano spesso, anche ogni settimana.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<style>
+.fa h2{font-size:clamp(28px,4vw,44px);margin-bottom:22px}
+.fa .fq{max-width:920px}
+.fq{padding:0;margin-top:12px}
+.fq summary{display:flex;align-items:center;padding:16px 20px;cursor:pointer}
+.fq summary h3{font-size:clamp(17px,2vw,20px);line-height:1.25}
+.fq p{margin:0;padding:0 20px 18px 52px;font-size:16px;max-width:70ch}
+</style>
+<section class="band fa" id="domande">
+  <div class="wrap">
+    <h2>Domande frequenti</h2>
+    __FAQ__
+  </div>
+</section>
+
+<style>
+.ft{background:#0b0b0b;color:#eee;font-size:14px}
+.ft .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 30px}
+.ft a{color:#a9b3ff}
+.ft .b{display:flex;gap:12px;align-items:center}
+.ft img{width:44px;height:44px}
+.ft nav.leg{display:flex;flex-wrap:wrap;gap:6px 18px;width:100%;border-top:1px solid #333;padding-top:14px}
+.ft .fern2{right:6%;bottom:-40px;width:180px;color:#123a28}
+</style>
+<footer class="ft band">
+  <svg class="deco fern2" viewBox="-20 -20 200 190" aria-hidden="true"><use href="#p-fern"/></svg>
+  <div class="wrap">
+    <div class="b"><img src="logo.svg" alt=""><div><b>La giungla delle bollette</b><br><span id="agg"></span></div></div>
+    <div>Fonte: open data ARERA e Acquirente Unico. Indici: <span id="fonti"></span>.<br><a href="dati.json">Scarica i dati elaborati</a></div>
+    <nav class="leg" aria-label="Informazioni"><a href="privacy.html">Privacy e cookie</a><a href="note-legali.html">Note legali</a><a href="mailto:__EMAIL__">Contatti</a></nav>
+  </div>
+</footer>
+
+<script id="dati" type="application/json">__DATI__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('dati').textContent);
+const REG = [['','Tutta Italia'],['01','Piemonte'],['02',"Valle d'Aosta"],['03','Lombardia'],['04','Trentino-Alto Adige'],['05','Veneto'],['06','Friuli-Venezia Giulia'],['07','Liguria'],['08','Emilia-Romagna'],['09','Toscana'],['10','Umbria'],['11','Marche'],['12','Lazio'],['13','Abruzzo'],['14','Molise'],['15','Campania'],['16','Puglia'],['17','Basilicata'],['18','Calabria'],['19','Sicilia'],['20','Sardegna']];
+const MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const SOGLIE = {luce: {u: 'kWh', s: [0.15, 0.18, 0.21], lo: 0.11, hi: 0.26}, gas: {u: 'Smc', s: [0.52, 0.68, 0.83], lo: 0.40, hi: 1.05}};
+const VERD = ['', 'Ottimo prezzo', 'Buon prezzo', 'Nella media', 'Caro'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = (v, d = 0) => v.toLocaleString('it-IT', {minimumFractionDigits: d, maximumFractionDigits: d});
+const dataIt = s => { const [y, m, g] = s.split('-').map(Number); return new Date(y, m - 1, g).toLocaleDateString('it-IT', {day: 'numeric', month: 'long'}); };
+const mese = s => { if (!s) return ''; const [y, m] = s.split('-').map(Number); return MESI[m - 1] + ' ' + y; };
+const num = v => { const x = parseFloat(String(v).replace(',', '.')); return isFinite(x) ? x : null; };
+const pun = D.indici?.pun?.valore ?? null, psv = D.indici?.psv?.valore ?? null, lam = D.lambda ?? 0.1;
+const S = {m: 'luce', k: 'fisso', v: 'u', n: 5, r: 'mese'};
+const ico = m => `<svg class="ic"><use href="#i-${m}"/></svg>`;
+const uni = m => m === 'luce' ? 'kWh' : 'Smc';
+const fl = txt => `<span class="fl" role="img" aria-label="${esc(txt)}">${[...txt].map(ch => `<i class="${/[0-9]/.test(ch) ? '' : 'p'}" aria-hidden="true">${esc(ch)}</i>`).join('')}</span>`;
+
+$('reg').innerHTML = REG.map(([v, n]) => `<option value="${v}">${esc(n)}</option>`).join('');
+const campi = ['kwh', 'smc', 'reg', 'nopen', 'online', 'unoperv', 'pl', 'fl', 'pg', 'fg'];
+try { const s = JSON.parse(localStorage.getItem('giungla') || '{}'); campi.forEach(k => { if (s[k] === undefined) return; const el = $(k); el.type === 'checkbox' ? el.checked = s[k] : el.value = s[k]; }); if (s.pl || s.pg) $('altri').open = true; ['m', 'k', 'v'].forEach(k => { if (s[k]) S[k] = s[k]; }); } catch (e) {}
+const salva = () => { try { const s = {m: S.m, k: S.k, v: S.v}; campi.forEach(k => { const el = $(k); s[k] = el.type === 'checkbox' ? el.checked : el.value; }); localStorage.setItem('giungla', JSON.stringify(s)); } catch (e) {} };
+
+const costo = (x, m, c) => m === 'luce'
+  ? (x.unit + x.extra + D.cdispd + (x.tipo === 'variabile' ? pun * (1 + lam) : 0)) * c + x.fisso + x.una
+  : (x.unit + (x.tipo === 'variabile' ? psv : 0)) * c + x.fisso + x.una;
+const reale = x => x.unit + x.extra + (x.fisso + x.una) / x.c;
+
+function scegli(m, tipo, c, f, n) {
+  if (tipo === 'variabile' && (m === 'luce' ? pun === null : psv === null)) return [];
+  let l = D[m].filter(x => x.tipo === tipo
+    && (!x.cmax || (c >= x.cmin && c <= x.cmax))
+    && (f.reg ? (!x.regioni || x.regioni.includes(f.reg)) : (!x.regioni || x.regioni.length >= 15))
+    && (!f.nopen || !x.penale)
+    && (!f.online || x.web));
+  l = l.map(x => ({...x, c, tot: costo(x, m, c)})).sort((a, b) => a.tot - b.tot);
+  if (f.uno) { const v = new Set(); l = l.filter(x => !v.has(x.vend) && v.add(x.vend)); }
+  return l.slice(0, n);
+}
+
+const livello = (m, p) => { const s = SOGLIE[m].s; return p < s[0] ? 1 : p < s[1] ? 2 : p < s[2] ? 3 : 4; };
+
+function hero(B) {
+  $('hcards').innerHTML = ['luce', 'gas'].map(m => {
+    const b = B[m], G = SOGLIE[m];
+    if (!b) return `<article class="hc"><div class="hh"><h2>${ico(m)}${m === 'luce' ? 'Luce' : 'Gas'}</h2></div><p>Nessuna offerta con questi filtri.</p></article>`;
+    const r = reale(b), lv = livello(m, r);
+    const pos = v => Math.min(97, Math.max(3, (v - G.lo) / (G.hi - G.lo) * 100)).toFixed(1) + '%';
+    const leaves = [8, 22, 36].map(x => (x / 100 * (G.hi - G.lo) + G.lo) < G.s[1] ? `<svg class="lf" style="left:${x}%"><use href="#i-leaf"/></svg>` : '').join('');
+    return `<article class="hc">
+      <div class="hh"><h2>${ico(m)}${m === 'luce' ? 'Luce' : 'Gas'}</h2><span class="verd v${lv}">${VERD[lv]}</span></div>
+      <div class="big">${fl(eur(r, 3))}<span class="u">€/${G.u}</span></div>
+      <p class="cap">Il prezzo fisso più conveniente di oggi, con la quota fissa già compresa. Listino ${eur(b.unit, 4)} €/${G.u} più ${eur(b.fisso / 12, 2)} € al mese.</p>
+      <div class="vine" style="--t:${pos(G.s[1])};--p:${pos(r)}">
+        <span class="pin">oggi ${eur(r, 3)}</span>
+        <div class="tr">${leaves}</div>
+        <span class="th"></span><span class="thl">sotto ${eur(G.s[1], 2)} è un buon prezzo</span>
+      </div>
+      <div class="best">
+        <span class="k">La liana giusta oggi</span>
+        <div><b>${esc(b.vend)}</b><small>${esc(b.nome)}</small></div>
+        ${b.url ? `<a class="cta" href="${esc(b.url)}" rel="noopener nofollow" target="_blank">Vai all'offerta ↗</a>` : ''}
+        <div class="chips"><span class="chip">${b.mesi ? 'Bloccato ' + b.mesi + ' mesi' : 'Prezzo fisso'}</span><span class="chip ${b.penale ? 'ko' : 'ok'}">${b.penale ? 'Penale di uscita' : 'Nessuna penale'}</span><span class="chip">Circa ${eur(b.tot / 12)} € al mese</span></div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function prezzo(x, m) {
+  if (S.v === 'm') return {t: eur(x.tot / 12) + ' €', u: 'al mese, circa'};
+  if (S.v === 'a') return {t: eur(x.tot) + ' €', u: "l'anno, circa"};
+  const r = reale(x);
+  if (x.tipo === 'fisso') return {t: eur(r, 3) + ' €', u: 'per ' + uni(m) + ', quota fissa compresa'};
+  return {t: (m === 'luce' ? 'PUN ' : 'PSV ') + (r < 0 ? '−' : '+') + ' ' + eur(Math.abs(r), 3), u: '€ per ' + uni(m) + ', quota fissa compresa'};
+}
+
+function card(x, i, m, att, fuori) {
+  const p = prezzo(x, m), u = uni(m);
+  const listino = x.tipo === 'fisso' ? `${eur(x.unit, 4)} €/${u}` : `${m === 'luce' ? 'PUN' : 'PSV'} ${x.unit < 0 ? '−' : '+'} ${eur(Math.abs(x.unit), 4)} €/${u}`;
+  let sv = '';
+  if (att !== null) { const d = att - x.tot; sv = `<span class="tg sv${d < 0 ? ' neg' : ''}">${d >= 0 ? 'Risparmi ' + eur(d) + ' € l\'anno' : eur(-d) + ' € l\'anno in più'}</span>`; }
+  const det = [
+    `Prezzo di listino: ${esc(listino)} più ${eur(x.fisso / 12, 2)} € al mese di quota fissa`,
+    x.sconti.length ? 'Già inclusi: ' + esc(x.sconti.join(', ')) : '',
+    x.una ? 'Costo una tantum: ' + eur(x.una) + ' €' : '',
+    `Si attiva fino al ${esc(dataIt(x.scade))}, tramite ${esc(x.canali.join(', ').toLowerCase())}`,
+    fuori.length ? 'Non disponibile in: ' + esc(fuori.join(', ')) : '',
+    'Codice offerta ' + esc(x.cod)
+  ].filter(Boolean).map(s => `<li>${s}</li>`).join('');
+  return `<article class="of box${i === 0 ? ' n1' : ''}" style="--d:${i % 5}">
+    <div class="rk">${i + 1}</div>
+    <div><div class="vn">${esc(x.vend)}</div><div class="nm">${esc(x.nome)}</div></div>
+    <div class="pz"><b>${esc(p.t)}</b><span>${esc(p.u)}</span></div>
+    <div class="ofb"><div class="lft"><div class="chips2">
+      ${x.tipo === 'fisso' ? `<span class="tg">${x.mesi ? 'Bloccato ' + x.mesi + ' mesi' : 'Durata in scheda'}</span>` : '<span class="tg">Cambia ogni mese</span>'}
+      ${x.penale ? '<span class="tg ko">Penale di uscita</span>' : '<span class="tg ok">Nessuna penale</span>'}
+      ${sv}
+    </div><details><summary><svg class="chev" style="width:20px;height:20px" aria-hidden="true"><use href="#i-chev"/></svg>Dettagli</summary><ul>${det}</ul></details></div>${x.url ? `<a class="cta" href="${esc(x.url)}" rel="noopener nofollow" target="_blank">Vai all'offerta ↗</a>` : ''}</div>
+  </article>`;
+}
+
+function anima() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.hero .fl').forEach((el, k) => {
+    [...el.children].forEach((c, j) => {
+      const fin = c.textContent;
+      if (!/[0-9]/.test(fin)) return;
+      let n = 5 + ((j * 3 + k) % 7);
+      const tick = () => {
+        c.classList.remove('f'); void c.offsetWidth; c.classList.add('f');
+        c.textContent = n > 0 ? String((+fin + n) % 10) : fin;
+        if (n-- > 0) setTimeout(tick, 70);
+      };
+      setTimeout(tick, j * 60 + k * 120);
+    });
+  });
+}
+
+function mercato(B) {
+  const righe = [];
+  for (const m of ['luce', 'gas']) {
+    const b = B[m], idx = m === 'luce' ? (pun !== null ? pun * (1 + lam) : null) : psv;
+    if (!b || idx === null) continue;
+    const max = Math.max(idx, b.unit) * 1.08, sotto = b.unit < idx;
+    righe.push({m, sotto, html: `<div class="cb"><h3>${ico(m)}${m === 'luce' ? 'Luce' : 'Gas'}</h3>
+      <div class="br a"><span class="lb">Mercato all'ingrosso, ${esc(mese(D.indici[m === 'luce' ? 'pun' : 'psv'].mese))}</span><div class="tk"><i style="width:${(idx / max * 100).toFixed(1)}%">${eur(idx, 3)}</i></div></div>
+      <div class="br b"><span class="lb">Miglior prezzo fisso oggi</span><div class="tk"><i style="width:${(b.unit / max * 100).toFixed(1)}%">${eur(b.unit, 3)}</i></div></div>
+      <p>${sotto ? `Il fisso costa il ${eur((1 - b.unit / idx) * 100)}% in meno dell'ingrosso: con una variabile oggi pagheresti di più.` : 'Il fisso costa più dell\'ingrosso: una variabile con margine basso può convenire, se accetti il rischio di rialzi.'}</p>
+    </div>`});
+  }
+  const tutti = righe.length && righe.every(r => r.sotto);
+  $('mk-titolo').textContent = tutti ? 'Oggi conviene il prezzo fisso' : 'Fisso o variabile?';
+  $('mk-lead').textContent = 'Con il prezzo fisso paghi lo stesso per mesi o anni. Con il variabile paghi il prezzo all\'ingrosso del mese più un margine. Ecco come sono oggi, in € per kWh e per Smc.';
+  $('mk-cmp').innerHTML = righe.map(r => r.html).join('');
+}
+
+const ST = D.storico || [];
+const ts = d => { const [y, m, g] = d.split('-').map(Number); return new Date(y, m - 1, g).getTime(); };
+const GIORNI = {settimana: 7, mese: 31, anno: 366};
+const NS = 'http://www.w3.org/2000/svg';
+const curva = P => P.length < 2 ? '' : P.reduce((d, p, i) => {
+  if (!i) return `M${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  const a = P[i - 2] || P[i - 1], b = P[i - 1], c = p, e = P[i + 1] || p;
+  return d + `C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`;
+}, '');
+
+function grafico(m) {
+  const box = $('ch-' + m), svg = box.querySelector('svg.g'), tip = box.querySelector('.tip');
+  const W = svg.clientWidth || 500, H = 260, P = {l: 48, r: 16, t: 16, b: 30}, u = uni(m);
+  const dec = 3;
+  if (!ST.length) { svg.innerHTML = ''; return; }
+  const fine = ts(ST[ST.length - 1].d), inizio = fine - (GIORNI[S.r] - 1) * 864e5;
+  const pts = ST.filter(p => p[m] != null && ts(p.d) >= inizio).map(p => ({t: ts(p.d), v: p[m], d: p.d}));
+  const ik = m === 'luce' ? 'pun' : 'psv', MS = (D.mensili || []).filter(x => x[ik] != null);
+  const ival = x => m === 'luce' ? x[ik] * (1 + lam) : x[ik];
+  let ipts = [];
+  if (S.r === 'anno') ipts = MS.map(x => ({t: ts(x.m + '-15'), v: ival(x)})).filter(p => p.t >= inizio - 20 * 864e5 && p.t <= fine);
+  else if (MS.length) {
+    for (let t = inizio; t <= fine; t += 864e5) {
+      const d = new Date(t), k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      const x = [...MS].reverse().find(y => y.m <= k);
+      if (x) ipts.push({t, v: ival(x)});
+    }
+  }
+  const now = box.querySelector('.now'), leg = box.querySelector('.leg');
+  if (pts.length < 2) {
+    now.textContent = '';
+    leg.textContent = '';
+    svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" class="ax" style="font-size:15px">Il grafico si riempie giorno dopo giorno</text>`;
+    return;
+  }
+  const a = pts[0].v, z = pts[pts.length - 1].v, dv = (z - a) / a * 100;
+  now.innerHTML = `oggi <b>${eur(z, dec)}</b> €/${u}<span class="var ${dv <= 0 ? 'giu' : 'su'}">${dv <= 0 ? '▼' : '▲'} ${eur(Math.abs(dv), 1)}%</span>`;
+  leg.innerHTML = `<span><i></i>Miglior prezzo fisso</span>${ipts.length > 1 ? `<span><i class="${S.r === 'anno' ? 'n' : 'd'}"></i>Ingrosso ${m === 'luce' ? 'PUN' : 'PSV'}, media del mese</span>` : ''}<span><i class="o"></i>Oggi</span>`;
+  const vals = pts.map(p => p.v).concat(ipts.length > 1 ? ipts.map(p => p.v) : []);
+  let lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.15 || hi * 0.05;
+  lo -= pad; hi += pad;
+  const t0 = inizio, t1 = fine;
+  const X = t => P.l + (t - t0) / Math.max(1, t1 - t0) * (W - P.l - P.r);
+  const Y = v => P.t + (hi - v) / (hi - lo) * (H - P.t - P.b);
+  let g = '';
+  for (let i = 0; i <= 3; i++) { const v = lo + (hi - lo) * i / 3, y = Y(v); g += `<line class="gl" x1="${P.l}" x2="${W - P.r}" y1="${y}" y2="${y}"/><text class="ax" x="${P.l - 8}" y="${y + 4}" text-anchor="end">${eur(v, dec)}</text>`; }
+  const xt = [];
+  if (S.r === 'settimana') for (let t = t0; t <= t1; t += 864e5) xt.push([t, new Date(t).toLocaleDateString('it-IT', {weekday: 'short', day: 'numeric'})]);
+  else if (S.r === 'mese') for (let t = t1; t >= t0; t -= 7 * 864e5) xt.push([t, new Date(t).toLocaleDateString('it-IT', {day: 'numeric', month: 'short'})]);
+  else { const d = new Date(t0); d.setDate(1); d.setMonth(d.getMonth() + 1); for (; d.getTime() <= t1; d.setMonth(d.getMonth() + (W < 520 ? 2 : 1))) xt.push([d.getTime(), d.toLocaleDateString('it-IT', {month: 'short'})]); }
+  g += xt.map(([t, l]) => `<text class="ax" x="${X(t)}" y="${H - 8}" text-anchor="middle">${esc(l)}</text>`).join('');
+  const tc = t => Math.max(t0, Math.min(t1, t));
+  if (ipts.length > 1) g += S.r === 'anno' ? `<path class="vine v2" d="${curva(ipts.map(p => [X(tc(p.t)), Y(p.v)]))}"/><g class="lvs2"></g>` : `<path class="idx" d="${ipts.map((p, i) => (i ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p.v).toFixed(1)).join('')}"/>`;
+  const P2 = pts.map(p => [X(p.t), Y(p.v)]);
+  const step = Math.max(1, Math.ceil(P2.length / 60));
+  const Pr = P2.filter((p, i) => i % step === 0 || i === P2.length - 1);
+  g += `<path class="vine" d="${curva(Pr)}"/><g class="lvs"></g><circle cx="${P2[P2.length - 1][0]}" cy="${P2[P2.length - 1][1]}" r="6" fill="var(--bl)" stroke="var(--ink)" stroke-width="2"/><line class="cur" y1="${P.t}" y2="${H - P.b}" stroke="var(--bl)" stroke-width="2" opacity="0"/><circle class="cd" r="5" fill="var(--bl)" opacity="0"/>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('aria-label', `Andamento del miglior prezzo fisso ${m}: da ${eur(a, dec)} a ${eur(z, dec)} €/${u}`);
+  svg.innerHTML = g;
+  const foglie = (path, lv, cls) => {
+  const len = path.getTotalLength();
+  path.style.setProperty('--len', len);
+  let k = 0;
+  for (let s = 26; s < len - 10; s += 34, k++) {
+    const p = path.getPointAtLength(s), q = path.getPointAtLength(Math.min(len, s + 1));
+    const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + (k % 2 ? 55 : -55);
+    const gr = document.createElementNS(NS, 'g'), el = document.createElementNS(NS, 'path');
+    gr.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(0)})`);
+    el.setAttribute('class', cls);
+    el.setAttribute('d', 'M0 0C4 -6 14 -6 18 0C14 6 4 6 0 0Z');
+    el.style.animationDelay = (s / len * 1.2).toFixed(2) + 's';
+    gr.appendChild(el);
+    lv.appendChild(gr);
+  }
+  };
+  foglie(svg.querySelector('.vine:not(.v2)'), svg.querySelector('.lvs'), 'lf');
+  if (svg.querySelector('.v2')) foglie(svg.querySelector('.v2'), svg.querySelector('.lvs2'), 'lf lf2');
+  const cur = svg.querySelector('.cur'), cd = svg.querySelector('.cd');
+  svg.onpointermove = e => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width;
+    let best = 0;
+    P2.forEach((p, i) => { if (Math.abs(p[0] - x) < Math.abs(P2[best][0] - x)) best = i; });
+    const [px, py] = P2[best];
+    cur.setAttribute('x1', px); cur.setAttribute('x2', px); cur.setAttribute('opacity', '.5');
+    cd.setAttribute('cx', px); cd.setAttribute('cy', py); cd.setAttribute('opacity', '1');
+    tip.textContent = `${dataIt(pts[best].d)}: ${eur(pts[best].v, dec)} €/${u}`;
+    tip.style.left = (px / W * r.width + 18) + 'px';
+    tip.style.top = (py / H * r.height + svg.offsetTop) + 'px';
+    tip.style.opacity = 1;
+  };
+  svg.onpointerleave = () => { tip.style.opacity = 0; cur.setAttribute('opacity', '0'); cd.setAttribute('opacity', '0'); };
+}
+const grafici = () => { grafico('luce'); grafico('gas'); document.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === S.r)); syncSeg(); };
+const syncSeg = () => document.querySelectorAll('.seg').forEach(g => { const b = [...g.querySelectorAll('button')]; g.style.setProperty('--i', Math.max(0, b.findIndex(x => x.getAttribute('aria-pressed') === 'true'))); });
+
+let ultimo = '';
+function render() {
+  const c = {luce: Math.min(10000, Math.max(100, num($('kwh').value) || 2700)), gas: Math.min(5000, Math.max(50, num($('smc').value) || 1400))};
+  const f = {reg: $('reg').value, nopen: $('nopen').checked, online: $('online').checked, uno: $('unoperv').checked};
+  const att = {luce: num($('pl').value) !== null ? num($('pl').value) * c.luce + (num($('fl').value) || 0) * 12 : null, gas: num($('pg').value) !== null ? num($('pg').value) * c.gas + (num($('fg').value) || 0) * 12 : null};
+  const B = {luce: scegli('luce', 'fisso', c.luce, f, 1)[0], gas: scegli('gas', 'fisso', c.gas, f, 1)[0]};
+  const key = ['luce', 'gas'].map(m => B[m] ? B[m].cod + reale(B[m]).toFixed(3) : '').join('|');
+  if (key !== ultimo) { hero(B); anima(); mercato(B); ultimo = key; }
+  const m = S.m, u = uni(m);
+  const L = scegli(m, S.k, c[m], f, S.n + 1);
+  const altre = L.length > S.n;
+  L.length = Math.min(L.length, S.n);
+  $('t-luce').setAttribute('aria-pressed', m === 'luce'); $('t-gas').setAttribute('aria-pressed', m === 'gas');
+  $('k-fisso').setAttribute('aria-pressed', S.k === 'fisso'); $('k-variabile').setAttribute('aria-pressed', S.k === 'variabile');
+  $('v-u').textContent = '€/' + u;
+  ['u', 'm', 'a'].forEach(v => $('v-' + v).setAttribute('aria-pressed', S.v === v));
+  const idx = m === 'luce' ? (pun !== null ? `PUN di ${mese(D.indici.pun.mese)}` : '') : (psv !== null ? `PSV di ${mese(D.indici.psv.mese)}` : '');
+  $('spieg').innerHTML = `<b>${S.k === 'fisso' ? 'Prezzo bloccato' : 'Prezzo che segue il mercato'}, ${m === 'luce' ? 'luce' : 'gas'}, ${eur(c[m])} ${u} l'anno.</b> ${S.k === 'variabile' ? 'Stima con il ' + esc(idx) + '. ' : ''}Sono costi della sola vendita: tasse e oneri si aggiungono uguali con tutti.`;
+  const fuori = x => !f.reg && x.regioni ? REG.filter(([v]) => v && !x.regioni.includes(v)).map(r => r[1]) : [];
+  $('lista').innerHTML = L.length ? L.map((x, i) => card(x, i, m, att[m], fuori(x))).join('') : '<div class="empty">Nessuna offerta con questi filtri. Prova a togliere qualche filtro.</div>';
+  $('lista').insertAdjacentHTML('beforeend', altre && S.n < 20 ? '<div class="more"><button type="button" id="piu">Mostra altre 5 offerte</button></div>' : '');
+  $('piu')?.addEventListener('click', () => { S.n += 5; render(); });
+  syncSeg();
+  salva();
+}
+
+document.querySelectorAll('.seg').forEach(g => { g.insertAdjacentHTML('afterbegin', '<span class="pill" aria-hidden="true"></span>'); g.style.setProperty('--n', g.querySelectorAll('button').length); });
+$('cd').textContent = eur(D.cdispd, 4);
+$('agg').textContent = 'Dati del Portale Offerte del ' + dataIt(D.aggiornato) + ', aggiornati ogni notte.';
+$('fonti').textContent = [D.indici?.pun?.fonte, D.indici?.psv?.fonte].filter(Boolean).join('; ') || 'non disponibili';
+const totEsc = ['luce', 'gas'].reduce((a, m) => a + Object.values(D.esclusi[m]).reduce((x, y) => x + y, 0), 0);
+const nonDom = (D.esclusi.luce['non domestica'] || 0) + (D.esclusi.gas['non domestica'] || 0);
+$('n-tot').textContent = eur(totEsc + D.luce.length + D.gas.length);
+$('n-ok').textContent = eur(D.luce.length + D.gas.length);
+const NOMI_ESC = {'non domestica': 'Per aziende, non per la casa', 'riservata o condizionata': 'Riservate o legate ad altri servizi', 'componenti regolate aggiuntive': 'Con componenti fatturate a parte', 'struttura prezzi complessa': 'Prezzi a scaglioni o che cambiano nel tempo', 'solo locale': 'Valide solo in alcuni comuni', 'solo abbinata': 'Solo insieme luce e gas', 'indice non gestito': 'Legate a indici diversi da PUN e PSV', 'valori fuori scala': 'Con valori anomali', 'dati incompleti': 'Con dati incompleti'};
+$('esclusi').innerHTML = Object.entries(NOMI_ESC).map(([k, n]) => { const v = (D.esclusi.luce[k] || 0) + (D.esclusi.gas[k] || 0); return v ? `<div><span>${esc(n)}</span><b>${eur(v)}</b></div>` : ''; }).join('');
+
+$('t-luce').addEventListener('click', () => { S.m = 'luce'; S.n = 5; render(); });
+$('t-gas').addEventListener('click', () => { S.m = 'gas'; S.n = 5; render(); });
+$('k-fisso').addEventListener('click', () => { S.k = 'fisso'; S.n = 5; render(); });
+$('k-variabile').addEventListener('click', () => { S.k = 'variabile'; S.n = 5; render(); });
+document.querySelectorAll('[data-v]').forEach(btn => btn.addEventListener('click', () => { S.v = btn.dataset.v; render(); }));
+let tmr;
+$('form').addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(render, 250); });
+$('form').addEventListener('submit', e => e.preventDefault());
+render();
+const testa = document.querySelector('.top');
+addEventListener('scroll', () => testa.classList.toggle('small', scrollY > 40), {passive: true});
+const voci = [...document.querySelectorAll('.top nav a')];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) voci.forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on) a.parentElement.scrollTo({left: a.offsetLeft - 70, behavior: 'smooth'}); }); }), {rootMargin: '-45% 0px -50% 0px'});
+['classifica', 'mercato', 'andamento', 'come'].forEach(id => io.observe($(id)));
+$('esempio').hidden = !D.storico_esempio;
+document.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { S.r = b.dataset.r; grafici(); }));
+let rw = 0;
+const ro = new ResizeObserver(() => { const w = $('ch-luce').clientWidth; if (Math.abs(w - rw) > 4) { rw = w; grafici(); } });
+ro.observe($('ch-luce'));
+setInterval(() => { if (!document.hidden) anima(); }, 30000);
+}
+</script>
+</body>
+</html>

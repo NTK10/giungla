@@ -1,0 +1,6 @@
+data/raw/
+data/local/
+site/
+__pycache__/
+.DS_Store
+/*.csv
