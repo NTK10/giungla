@@ -190,8 +190,8 @@ html{scroll-padding-top:72px}
   <div class="wrap">
     <div class="htxt">
       <h1>Districati nella <span class="nome">giungla delle bollette</span></h1>
-      <p class="sub">Ogni giorno controlliamo tutte le offerte pubblicate su ARERA e ti diciamo quanto si paga oggi, se è un buon prezzo e chi lo offre.</p>
-      <ul class="patto"><li>Nessuno sponsor</li><li>Nessuna commissione</li><li>Dati ufficiali ARERA ogni giorno</li></ul>
+      <p class="sub">Ogni giorno controlliamo tutte le offerte di luce e gas del mercato libero e ti diciamo quanto si paga oggi, se è un buon prezzo e chi lo offre.</p>
+      <ul class="patto"><li>Nessuno sponsor</li><li>Nessuna commissione</li><li>Dati ufficiali, ogni giorno</li></ul>
     </div>
     <div class="stato" id="stato" role="status"><span class="pt" aria-hidden="true"></span><div><b id="st1"></b><small id="st2"></small></div></div>
     <div class="hcards" id="hcards"></div>
@@ -279,9 +279,24 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
 .list details ul{margin:6px 0 0;padding-left:18px}
 .empty{padding:20px;border:2px dashed var(--line);border-radius:16px;color:var(--soft)}
 .cl .dro{display:none}
-.cons>summary{display:none}
 .consb{display:grid;gap:16px}
-@media(max-width:640px){.cl .lead{font-size:16px}.panel .seg.big{display:grid;width:100%}.cons>summary{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 12px;border:2px solid var(--line);border-radius:12px;font-weight:800;cursor:pointer;background:var(--card)}.cons .cs{margin-left:auto;padding-left:10px;font-weight:600;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.cons[open]>summary{margin-bottom:14px}.of{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;padding:12px 14px}.rk{width:34px;height:34px;font-size:16px}.vn{font-size:17px}.nm{font-size:13px}.pz b{font-size:22px}.pz span{font-size:11px;display:block;max-width:110px;line-height:1.2}.ofb{grid-column:1/-1}.ofb .lft{flex:1 1 100%}.ofb .cta{width:100%;min-height:44px}.cl .dio{width:96px;right:-18px;top:6px}.cl h2{padding-right:70px}}
+.apri,.panel>.cs,.seg .ct{display:none}
+@media(max-width:640px){
+.clg{display:flex;flex-direction:column;gap:16px}
+.clm{order:1}
+.clg .panel{order:2;position:sticky;bottom:0;z-index:30;margin:0 calc(-1 * max(5vw,16px));border-radius:20px 20px 0 0;border-width:2px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.2);padding:10px 14px calc(10px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;overscroll-behavior:contain;gap:0}
+.panel>.prow:first-child{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:stretch}
+.panel>.prow:first-child .seg.big{width:100%}
+.panel .seg.big button{font-size:14px;padding:0 6px}
+.seg .lg{display:none}.seg .ct{display:inline}
+.apri{display:grid;place-items:center;width:48px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.apri svg{width:22px;height:22px}
+.panel.aperto .apri{background:var(--ink);color:var(--bg)}
+.panel>.cs{display:block;margin:7px 2px 0;font-size:12.5px;font-weight:600;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.consb{display:none;margin-top:14px;padding-top:14px;border-top:2px dashed var(--line)}
+.panel.aperto .consb{display:grid;animation:su .3s ease-out}
+}
+@media(max-width:640px){.cl .lead{font-size:16px}.panel .seg.big{display:grid;width:100%}.of{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;padding:12px 14px}.rk{width:34px;height:34px;font-size:16px}.vn{font-size:17px}.nm{font-size:13px}.pz b{font-size:22px}.pz span{font-size:11px;display:block;max-width:110px;line-height:1.2}.ofb{grid-column:1/-1}.ofb .lft{flex:1 1 100%}.ofb .cta{width:100%;min-height:44px}.cl .dio{width:96px;right:-18px;top:6px}.cl h2{padding-right:70px}}
 </style>
 <section class="band cl" id="classifica">
   <svg class="deco dio" viewBox="0 0 220 170" aria-hidden="true"><use href="#p-dio"/></svg>
@@ -293,10 +308,11 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
     <form class="panel box" id="form" autocomplete="off">
       <div class="prow">
         <div class="seg big" role="group" aria-label="Fornitura"><button type="button" id="t-luce" aria-pressed="true"><svg class="ic"><use href="#i-luce"/></svg>Luce</button><button type="button" id="t-gas" aria-pressed="false"><svg class="ic"><use href="#i-gas"/></svg>Gas</button></div>
-        <div class="seg big" role="group" aria-label="Tipo di prezzo"><button type="button" id="k-fisso" aria-pressed="true">Prezzo fisso</button><button type="button" id="k-variabile" aria-pressed="false">Variabile</button></div>
+        <div class="seg big" role="group" aria-label="Tipo di prezzo"><button type="button" id="k-fisso" aria-pressed="true"><span class="lg">Prezzo fisso</span><span class="ct">Fisso</span></button><button type="button" id="k-variabile" aria-pressed="false">Variabile</button></div>
+        <button type="button" class="apri" id="apri" aria-expanded="false" aria-controls="consb" aria-label="Filtri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
       </div>
-      <details class="cons" id="cons" open><summary><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg><span>Filtri</span><span class="cs" id="cons-s"></span></summary>
-      <div class="consb">
+      <p class="cs" id="cons-s"></p>
+      <div class="consb" id="consb">
       <div class="prow">
         <div class="fld"><label for="kwh">Luce che usi in un anno (kWh)</label><input id="kwh" type="number" inputmode="numeric" min="100" max="10000" step="100" value="2700"></div>
         <div class="fld"><label for="smc">Gas che usi in un anno (Smc)</label><input id="smc" type="number" inputmode="numeric" min="50" max="5000" step="50" value="1400"></div>
@@ -317,7 +333,6 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
         <p class="hint">Li trovi nello "scontrino dell'energia" in bolletta, alla voce "spesa per vendita". Ti diciamo quanto risparmi.</p>
       </details>
       </div>
-      </details>
     </form>
     <div class="clm">
     <div class="spieg">
@@ -745,10 +760,10 @@ function render() {
   salva();
 }
 
-const mq = matchMedia('(max-width:640px)'), cons = $('cons');
-const piega = () => { cons.open = !mq.matches; };
-piega();
-mq.addEventListener('change', piega);
+{
+const pan = $('form'), apri = $('apri');
+apri.addEventListener('click', () => { const o = !pan.classList.contains('aperto'); pan.classList.toggle('aperto', o); apri.setAttribute('aria-expanded', o); });
+}
 const hc = $('hcards'), hd = [...document.querySelectorAll('#hdots button')];
 hc.addEventListener('scroll', () => { const k = Math.round(hc.scrollLeft / Math.max(1, hc.scrollWidth - hc.clientWidth)); hd.forEach((b, i) => b.classList.toggle('on', i === k)); }, {passive: true});
 hd.forEach((b, i) => b.addEventListener('click', () => hc.scrollTo({left: i ? hc.scrollWidth : 0, behavior: 'smooth'})));
@@ -760,7 +775,7 @@ $('cd').textContent = eur(D.cdispd, 4);
   const ora = g.toLocaleTimeString('it-IT', {hour: '2-digit', minute: '2-digit'});
   const quando = stesso(g, o) ? 'oggi' : stesso(g, ieri) ? 'ieri' : 'il ' + g.toLocaleDateString('it-IT', {day: 'numeric', month: 'long'});
   $('st1').textContent = `Controllato ${quando} alle ${ora}`;
-  $('st2').textContent = `Offerte ARERA del ${dataIt(D.aggiornato)}`;
+  $('st2').textContent = `Offerte del ${dataIt(D.aggiornato)}`;
   $('stato').classList.toggle('oggi', stesso(g, o));
 }
 $('agg').textContent = 'Dati del Portale Offerte del ' + dataIt(D.aggiornato) + ', controllati tre volte al giorno.';
