@@ -448,6 +448,7 @@ def main():
         "cdispd": pe.get("cdispd", 0),
         "lambda": pe.get("lambda", 0.1),
         "indici": indici,
+        "voci": json.loads((ROOT / "data" / "voci_regolate.json").read_text(encoding="utf-8")),
         "storico": storico,
         "mensili": mensili[-72:],
         "storico_esempio": esempio,

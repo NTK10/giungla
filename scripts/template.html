@@ -247,6 +247,12 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
 .altrig{display:flex;flex-wrap:wrap;gap:4px 22px}
 .miogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px 16px;margin-top:8px;width:100%}
 .hint{font-size:13px;color:var(--soft);margin:4px 0 0}
+.voci{border:0;margin:0;padding:0;min-width:0}
+.voci legend{padding:0;font-weight:800;font-size:15px;margin-bottom:2px}
+.vocig{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 14px}
+.clg .vocig{grid-template-columns:1fr}
+.of .dv{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.of .dv b{font-weight:800}
 .spieg{margin:26px 0 6px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
 .spieg p{margin:0;font-size:16px;max-width:70ch}
 .spieg b{font-weight:800}
@@ -319,6 +325,16 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
         <div class="fld"><label for="reg">Dove abiti</label><select id="reg"></select></div>
         <label class="chk"><input type="checkbox" id="nopen" checked> Senza penale di uscita</label>
       </div>
+      <fieldset class="voci">
+        <legend>Aggiungi al prezzo</legend>
+        <div class="vocig">
+          <label class="chk"><input type="checkbox" id="vtr"> Trasporto e contatore</label>
+          <label class="chk"><input type="checkbox" id="von"> Oneri di sistema</label>
+          <label class="chk"><input type="checkbox" id="vimp"> Imposte (accise e IVA)</label>
+          <label class="chk" id="vrai-l"><input type="checkbox" id="vrai"> Canone RAI</label>
+        </div>
+        <p class="hint" id="voci-n"></p>
+      </fieldset>
       <details class="altri" id="altri"><summary><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>Altri filtri e confronto con la tua bolletta</summary>
         <div class="altrig">
           <label class="chk"><input type="checkbox" id="online"> Solo attivabili online</label>
@@ -484,9 +500,13 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
 <style>
 .ft{background:#0b0b0b;color:#eee;font-size:14px}
 .ft .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 30px}
-.ft a{color:#a9b3ff}
+.ft a{color:#a9b3ff;text-decoration:none;transition:color .2s}
+.ft a:hover,.ft a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .ft .b{display:flex;gap:12px;align-items:center}
-.ft img{width:44px;height:44px}
+.ft img{width:96px;height:96px;flex:none}
+.ft .b{gap:18px}
+.ft .b b{font-size:18px}
+@media(max-width:640px){.ft img{width:76px;height:76px}}
 .ft nav.leg{display:flex;flex-wrap:wrap;gap:6px 18px;width:100%;border-top:1px solid #333;padding-top:14px}
 .ft .fern2{right:6%;bottom:-40px;width:180px;color:#123a28}
 </style>
@@ -520,7 +540,7 @@ const uni = m => m === 'luce' ? 'kWh' : 'Smc';
 const fl = txt => `<span class="fl" role="img" aria-label="${esc(txt)}">${[...txt].map(ch => `<i class="${/[0-9]/.test(ch) ? '' : 'p'}" aria-hidden="true">${esc(ch)}</i>`).join('')}</span>`;
 
 $('reg').innerHTML = REG.map(([v, n]) => `<option value="${v}">${esc(n)}</option>`).join('');
-const campi = ['kwh', 'smc', 'reg', 'nopen', 'online', 'unoperv', 'pl', 'fl', 'pg', 'fg'];
+const campi = ['kwh', 'smc', 'reg', 'nopen', 'online', 'unoperv', 'pl', 'fl', 'pg', 'fg', 'vtr', 'von', 'vimp', 'vrai'];
 try { const s = JSON.parse(localStorage.getItem('giungla') || '{}'); campi.forEach(k => { if (s[k] === undefined) return; const el = $(k); el.type === 'checkbox' ? el.checked = s[k] : el.value = s[k]; }); if (s.pl || s.pg) $('altri').open = true; ['m', 'k', 'v'].forEach(k => { if (s[k]) S[k] = s[k]; }); } catch (e) {}
 const salva = () => { try { const s = {m: S.m, k: S.k, v: S.v}; campi.forEach(k => { const el = $(k); s[k] = el.type === 'checkbox' ? el.checked : el.value; }); localStorage.setItem('giungla', JSON.stringify(s)); } catch (e) {} };
 
@@ -528,6 +548,35 @@ const costo = (x, m, c) => m === 'luce'
   ? (x.unit + x.extra + D.cdispd + (x.tipo === 'variabile' ? pun * (1 + lam) : 0)) * c + x.fisso + x.una
   : (x.unit + (x.tipo === 'variabile' ? psv : 0)) * c + x.fisso + x.una;
 const reale = x => x.unit + x.extra + (x.fisso + x.una) / x.c;
+const V = D.voci;
+const scaglioni = (sc, c) => { let r = 0, da = 0; for (const [a, v] of sc) { const fino = a === null ? Infinity : a; if (c > da) r += (Math.min(c, fino) - da) * v; da = fino; } return r; };
+const scelte = () => ({tr: $('vtr').checked, on: $('von').checked, imp: $('vimp').checked, rai: $('vrai').checked});
+function vociBolletta(x, m, c, reg, sc) {
+  const L = V[m], o = {};
+  if (sc.tr) o.tr = L.trasporto * c;
+  if (sc.on) o.on = L.oneri * c;
+  if (sc.imp) {
+    if (m === 'luce') {
+      const mm = c / 12, ex = mm <= 150 ? mm : mm <= 220 ? 150 : Math.max(0, 150 - (mm - 220));
+      o.acc = L.accisa * Math.max(0, c - ex * 12);
+    } else {
+      o.acc = scaglioni(V.regioni_sud.includes(reg) ? L.accisa_sud : L.accisa_centronord, c) + (V.regioni_senza_addizionale.includes(reg) ? 0 : scaglioni(L.addizionale, c));
+    }
+    const base = x.tot + (o.tr || 0) + (o.on || 0) + o.acc;
+    const aliq = m === 'luce' ? L.iva : (Math.min(c, 480) * L.iva_fino_480 + Math.max(0, c - 480) * L.iva_oltre_480) / c;
+    o.iva = base * aliq;
+  }
+  if (sc.rai && m === 'luce') o.rai = L.canone;
+  o.tot = Object.values(o).reduce((a, b) => a + b, 0);
+  return o;
+}
+const NOMIV = {tr: 'trasporto e contatore', on: 'oneri di sistema', acc: 'accise', iva: 'IVA', rai: 'canone RAI'};
+function etichetta(m, sc) {
+  const p = [sc.tr && 'trasporto', sc.on && 'oneri', sc.imp && 'imposte', sc.rai && m === 'luce' && 'canone RAI'].filter(Boolean);
+  if (!p.length) return 'quota fissa compresa';
+  if (p.length >= 3) return 'con ' + p.slice(0, -1).join(', ') + ' e ' + p.at(-1);
+  return 'con quota fissa e ' + p.join(' e ');
+}
 
 function scegli(m, tipo, c, f, n) {
   if (tipo === 'variabile' && (m === 'luce' ? pun === null : psv === null)) return [];
@@ -570,11 +619,12 @@ function hero(B) {
 }
 
 function prezzo(x, m) {
-  if (S.v === 'm') return {t: eur(x.tot / 12) + ' €', u: 'al mese, circa'};
-  if (S.v === 'a') return {t: eur(x.tot) + ' €', u: "l'anno, circa"};
-  const r = reale(x);
-  if (x.tipo === 'fisso') return {t: eur(r, 3) + ' €', u: 'per ' + uni(m) + ', quota fissa compresa'};
-  return {t: (m === 'luce' ? 'PUN ' : 'PSV ') + (r < 0 ? '−' : '+') + ' ' + eur(Math.abs(r), 3), u: '€ per ' + uni(m) + ', quota fissa compresa'};
+  const sc = scelte(), ag = x.vo ? x.vo.tot : 0, et = etichetta(m, sc), piu = ag ? ', ' + et : '';
+  if (S.v === 'm') return {t: eur((x.tot + ag) / 12) + ' €', u: 'al mese, circa' + piu};
+  if (S.v === 'a') return {t: eur(x.tot + ag) + ' €', u: "l'anno, circa" + piu};
+  const r = reale(x) + ag / x.c;
+  if (x.tipo === 'fisso') return {t: eur(r, 3) + ' €', u: 'per ' + uni(m) + ', ' + et};
+  return {t: (m === 'luce' ? 'PUN ' : 'PSV ') + (r < 0 ? '−' : '+') + ' ' + eur(Math.abs(r), 3), u: '€ per ' + uni(m) + ', ' + et};
 }
 
 function card(x, i, m, att, fuori) {
@@ -588,6 +638,7 @@ function card(x, i, m, att, fuori) {
     x.una ? 'Costo una tantum: ' + eur(x.una) + ' €' : '',
     `Si attiva fino al ${esc(dataIt(x.scade))}, tramite ${esc(x.canali.join(', ').toLowerCase())}`,
     fuori.length ? 'Non disponibile in: ' + esc(fuori.join(', ')) : '',
+    x.vo && x.vo.tot ? `<div class="dv">Stima all'anno: <b>${eur(x.tot)} €</b> di vendita` + Object.entries(x.vo).filter(([k]) => k !== 'tot').map(([k, v]) => ` + ${eur(v)} € ${NOMIV[k]}`).join('') + ` = <b>${eur(x.tot + x.vo.tot)} €</b></div>` : '',
     'Codice offerta ' + esc(x.cod)
   ].filter(Boolean).map(s => `<li>${s}</li>`).join('');
   return `<article class="of box${i === 0 ? ' n1' : ''}" style="--d:${i % 5}">
@@ -750,8 +801,12 @@ function render() {
   $('v-u').textContent = '€/' + u;
   ['u', 'm', 'a'].forEach(v => $('v-' + v).setAttribute('aria-pressed', S.v === v));
   const idx = m === 'luce' ? (pun !== null ? `PUN di ${mese(D.indici.pun.mese)}` : '') : (psv !== null ? `PSV di ${mese(D.indici.psv.mese)}` : '');
-  $('cons-s').textContent = `${eur(c.luce)} kWh · ${eur(c.gas)} Smc · ${(REG.find(r => r[0] === f.reg) || REG[0])[1]}${f.nopen ? ' · senza penale' : ''}`;
-  $('spieg').innerHTML = `<b>${S.k === 'fisso' ? 'Prezzo bloccato' : 'Prezzo che segue il mercato'}, ${m === 'luce' ? 'luce' : 'gas'}, ${eur(c[m])} ${u} l'anno.</b> ${S.k === 'variabile' ? 'Stima con il ' + esc(idx) + '. ' : ''}Sono costi della sola vendita: tasse e oneri si aggiungono uguali con tutti.`;
+  $('cons-s').textContent = `${eur(c.luce)} kWh · ${eur(c.gas)} Smc · ${(REG.find(r => r[0] === f.reg) || REG[0])[1]}${f.nopen ? ' · senza penale' : ''}${Object.values(scelte()).some(Boolean) ? ' · + voci bolletta' : ''}`;
+  $('spieg').innerHTML = `<b>${S.k === 'fisso' ? 'Prezzo bloccato' : 'Prezzo che segue il mercato'}, ${m === 'luce' ? 'luce' : 'gas'}, ${eur(c[m])} ${u} l'anno.</b> ${S.k === 'variabile' ? 'Stima con il ' + esc(idx) + '. ' : ''}${(() => { const sc0 = scelte(), n = [sc0.tr, sc0.on, sc0.imp, sc0.rai && m === 'luce'].filter(Boolean).length; return n ? `Prezzo ${etichetta(m, sc0)}: è una stima della bolletta, le voci aggiunte sono uguali con tutti.` : 'Sono costi della sola vendita: trasporto, oneri e imposte sono uguali con tutti e li puoi aggiungere dai filtri.'; })()}`;
+  const sc = scelte();
+  L.forEach(x => { x.vo = vociBolletta(x, m, c[m], f.reg, sc); });
+  $('vrai-l').hidden = m !== 'luce';
+  $('voci-n').textContent = `Voci uguali con qualsiasi fornitore: non cambiano la classifica. Stima per casa di residenza con contatore da 3 kW, valori ARERA ${m === 'luce' ? 'del ' + V.luce.periodo : 'di ' + V.gas.periodo}.`;
   const fuori = x => !f.reg && x.regioni ? REG.filter(([v]) => v && !x.regioni.includes(v)).map(r => r[1]) : [];
   $('lista').innerHTML = L.length ? L.map((x, i) => card(x, i, m, att[m], fuori(x))).join('') : '<div class="empty">Nessuna offerta con questi filtri. Prova a togliere qualche filtro.</div>';
   $('lista').insertAdjacentHTML('beforeend', altre && S.n < 20 ? '<div class="more"><button type="button" id="piu">Mostra altre 5 offerte</button></div>' : '');

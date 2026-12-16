@@ -1,0 +1,24 @@
+{
+  "luce": {
+    "periodo": "IV trimestre 2026",
+    "fonte": "ARERA, comunicato del 29 settembre 2026 (cliente tipo: residente, 3 kW, 2.700 kWh)",
+    "trasporto": 0.0618,
+    "oneri": 0.0332,
+    "accisa": 0.0227,
+    "iva": 0.10,
+    "canone": 90
+  },
+  "gas": {
+    "periodo": "novembre 2026",
+    "fonte": "ARERA, nota del 2 dicembre 2026 (cliente tipo: 1.100 Smc)",
+    "trasporto": 0.2725,
+    "oneri": 0.0498,
+    "accisa_centronord": [[120, 0.044], [480, 0.175], [1560, 0.170], [null, 0.186]],
+    "accisa_sud": [[120, 0.038], [480, 0.135], [1560, 0.120], [null, 0.150]],
+    "addizionale": [[120, 0.022], [null, 0.0258]],
+    "iva_fino_480": 0.10,
+    "iva_oltre_480": 0.22
+  },
+  "regioni_sud": ["13", "14", "15", "16", "17", "18", "19", "20"],
+  "regioni_senza_addizionale": ["02", "04", "06", "19", "20"]
+}
