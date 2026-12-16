@@ -460,6 +460,8 @@ def main():
     (SITE / "dati.json").write_text(js, encoding="utf-8")
     logo = (ROOT / "scripts" / "logo.svg").read_text(encoding="utf-8")
     (SITE / "logo.svg").write_text(logo, encoding="utf-8")
+    for f in (ROOT / "scripts" / "icone").iterdir():
+        (SITE / f.name).write_bytes(f.read_bytes())
     (SITE / "giungla.svg").write_text((ROOT / "scripts" / "giungla.svg").read_text(encoding="utf-8"), encoding="utf-8")
     tot = sum(sum(v.values()) for v in (esc_l, esc_g)) + len(luce) + len(gas)
     rs = seo.riepilogo(giorno, luce, gas, indici, tot, len(luce) + len(gas))

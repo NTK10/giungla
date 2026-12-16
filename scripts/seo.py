@@ -109,7 +109,7 @@ def jsonld(r, q):
         {"@type": "FAQPage", "@id": URL + "#faq", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in q]},
         {"@type": "Dataset", "@id": URL + "#dati", "name": "Offerte luce e gas per le famiglie, elaborate dagli open data ARERA",
          "description": "Offerte del mercato libero per clienti domestici con prezzo reale calcolato, aggiornate ogni giorno.",
-         "url": URL, "dateModified": d, "inLanguage": "it-IT", "creator": {"@id": URL + "#org"}, "isBasedOn": "https://www.ilportaleofferte.it/",
+         "url": URL, "dateModified": d, "inLanguage": "it-IT", "creator": {"@id": URL + "#org"}, "isBasedOn": "https://www.ilportaleofferte.it/", "license": URL + "note-legali#riutilizzo",
          "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": URL + "dati.json"}},
     ]
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/")

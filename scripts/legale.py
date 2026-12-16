@@ -16,7 +16,11 @@ PAGINA = """<!DOCTYPE html>
 <title>{titolo} | La giungla delle bollette</title>
 <meta name="description" content="{descr}">
 <link rel="canonical" href="https://lagiungladellebollette.it/{url}">
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#00b66b">
 <link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 {base}
@@ -120,8 +124,8 @@ def note(c):
 <p>L'ordine della classifica dipende solo dal prezzo calcolato. Nessun fornitore paga per comparire o per stare più in alto e i link non contengono codici di affiliazione. Se un giorno ci saranno spazi sponsor, saranno sempre indicati come tali, separati dalla classifica e senza effetto sull'ordine delle offerte.</p>
 <h2>Responsabilità</h2>
 <p>Facciamo il possibile perché i dati siano corretti e aggiornati, ma non possiamo garantirlo. Non rispondiamo di decisioni prese solo sulla base di questo sito, né dei contenuti dei siti esterni a cui rimandiamo. Nomi e marchi dei fornitori appartengono ai rispettivi titolari e sono citati solo per identificare le offerte.</p>
-<h2>Riutilizzo</h2>
-<p>I dati elaborati sono scaricabili in <a href="dati.json">formato JSON</a>. Se li riutilizzi, cita come fonte ARERA, Portale Offerte, e questo sito.</p>
+<h2 id="riutilizzo">Riutilizzo</h2>
+<p>I dati elaborati sono scaricabili in <a href="dati.json">formato JSON</a> e puoi riutilizzarli liberamente, anche per scopi commerciali, a una sola condizione: citare come fonte ARERA, Portale Offerte, e questo sito.</p>
 <h2>Contatti</h2>
 <p>Per segnalare un errore in un'offerta o per qualsiasi domanda scrivi a <a href="mailto:{e}">{e}</a>.</p>"""
 
