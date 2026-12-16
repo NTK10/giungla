@@ -35,6 +35,11 @@ ESCLUSIONI = re.compile(
     r"possessor|titolar[ei] di carta|carta fedelt",
     re.I,
 )
+VINCOLI = re.compile(
+    r"(?:acquist|sottoscri|aderisc|abbonat|attiva(?:no|re) anche)\w*[^.;]{0,90}"
+    r"(?:assicur|polizz|caldai|climatizzator|manutenzion|prodott\w* (?:aggiuntiv|abbinat)|servizi\w* (?:aggiuntiv|abbinat|a pagamento))",
+    re.I,
+)
 SCONTO_OK = re.compile(r"sdd|sepa|rid\b|domicili|addebito|bollett|fattur|e-?mail|online|digital|elettronic|web", re.I)
 SCONTO_NO = re.compile(r"attivazion|benvenut|welcome|una tantum|primo anno|1° anno|soci|fibra|dual|segnal|amic|club|rientr|fedelt|regolarit|internet|mobile|caldaia|assicur|luce e gas|gas e luce|abbinat", re.I)
 
@@ -155,6 +160,8 @@ def motivo_esclusione(o, adesso, mercato):
     testi += [t(c, "DESCRIZIONE", "") for c in o.findall("CondizioniContrattuali") if t(c, "LIMITANTE") == "01"]
     if ESCLUSIONI.search(" ".join(testi)):
         return "riservata o condizionata"
+    if VINCOLI.search(" ".join(testi)):
+        return "abbinata a un prodotto da comprare"
     if o.find("ComponentiRegolate/CODICE") is not None:
         return "componenti regolate aggiuntive"
     zo = o.find("ZoneOfferta")
@@ -255,12 +262,34 @@ def mesi_blocco(o):
     return None
 
 
+def avvisi(mod, sconti_applicati):
+    out = []
+    canali = {CANALI.get(m, "Altro") for m in mod}
+    if not {"Online", "Qualsiasi canale"} & canali:
+        if canali == {"Negozio"}:
+            out.append("Solo in negozio")
+        elif canali == {"Agenti"}:
+            out.append("Solo con agente")
+        elif canali == {"Telefono"}:
+            out.append("Solo al telefono")
+        else:
+            out.append("Non attivabile online")
+    testo = " ".join(sconti_applicati)
+    if re.search(r"sdd|sepa|rid\b|domicili|addebito", testo, re.I):
+        out.append("Prezzo con addebito sul conto")
+    if re.search(r"bollett|fattur|e-?mail|digital|elettronic|web", testo, re.I):
+        out.append("Prezzo con bolletta via email")
+    return out
+
+
 def elabora(path, mercato, adesso):
     offerte, esclusi = [], {}
     for o in carica(path):
         motivo = motivo_esclusione(o, adesso, mercato)
         if motivo:
             esclusi[motivo] = esclusi.get(motivo, 0) + 1
+            if motivo == "abbinata a un prodotto da comprare":
+                print(f"  {mercato}, esclusa perché abbinata: {venditore(o)} | {t(o, 'DettaglioOfferta/NOME_OFFERTA', '')}")
             continue
         p = prezzi(o, mercato)
         if p is None:
@@ -310,6 +339,7 @@ def elabora(path, mercato, adesso):
             "cmin": cmin,
             "cmax": cmax,
             "sconti": sc,
+            "avvisi": avvisi(mod, sc),
         })
     visti, uniche = {}, []
     for x in sorted(offerte, key=lambda x: (len(x["nome"]), x["nome"])):

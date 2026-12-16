@@ -57,5 +57,7 @@ Per non partire da zero, la prima volta lancia a mano il workflow (Actions → A
 - Fasce orarie pesate con il profilo ARERA: F1 33%, F2 31%, F3 36%.
 - Offerte variabili stimate con l'ultimo PUN (con perdite di rete del 10%) o PSV mensile.
 - Escluse: offerte riservate (soci, dipendenti, già clienti, abbinate ad altri servizi), solo locali, a scaglioni, con prezzi che cambiano dopo i primi mesi, con componenti regolate fatturate a parte (le seconde si potranno includere quando sarà chiara la codifica ARERA), con valori anomali.
+- Escluse anche le offerte che valgono solo se compri un altro prodotto (assicurazione, caldaia, manutenzione): il log del build le elenca una per una, così si controlla che il filtro non sbagli.
+- Bollini gialli sulle schede: "Solo in negozio", "Solo con agente", "Solo al telefono", "Non attivabile online", e "Prezzo con addebito sul conto" o "Prezzo con bolletta via email" quando il prezzo mostrato comprende quegli sconti.
 - I nomi dei venditori sono ricavati dal sito web dichiarato: si correggono nel dizionario `NOMI` in `scripts/build.py`.
 - I dati sono quelli dichiarati dai venditori: il sito invita sempre a controllare la scheda sintetica prima di firmare.

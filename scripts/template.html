@@ -157,8 +157,8 @@ html{scroll-padding-top:72px}
 .best small{font-size:14px;color:var(--soft);display:block}
 .chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:13px;font-weight:600;border:1.5px solid #0b0b0b;border-radius:999px;padding:2px 10px;background:#fff;color:#0b0b0b}
-.chip.ok{background:var(--gr)}.chip.ko{background:#0b0b0b;color:#fff}
-.hc .chip{background:var(--card);color:var(--ink);border-color:var(--ink)}.hc .chip.ok{background:var(--gr);color:#0b0b0b}.hc .chip.ko{background:var(--ink);color:var(--bg)}
+.chip.ok{background:var(--gr)}.chip.av{background:#ffd76a;color:#0b0b0b}.chip.ko{background:#0b0b0b;color:#fff}
+.hc .chip{background:var(--card);color:var(--ink);border-color:var(--ink)}.hc .chip.ok{background:var(--gr);color:#0b0b0b}.hc .chip.av{background:#ffd76a;color:#0b0b0b}.hc .chip.ko{background:var(--ink);color:var(--bg)}
 .hero .palm1{left:-60px;bottom:-40px;width:340px;color:#00804b;transform:rotate(-8deg)}
 .hero .fern1{right:-30px;bottom:-30px;width:260px;color:#00804b;transform:scaleX(-1)}
 @media(max-width:760px){.giungla{width:118vw;right:-28vw;opacity:.6;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.3) 35%,#000 70%),linear-gradient(#000 30%,transparent 48%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.3) 35%,#000 70%),linear-gradient(#000 30%,transparent 48%)}.htxt{max-width:calc(100% - 90px)}.hero h1{font-size:32px}.hero .sub{font-size:16px}}
@@ -273,6 +273,7 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
 .tg{font-size:13px;font-weight:600;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .tg.ok{background:var(--gr);border-color:#0b0b0b;color:#0b0b0b}
 .tg.ko{background:var(--ink);color:var(--bg)}
+.tg.av{background:#ffd76a;border-color:#0b0b0b;color:#0b0b0b}
 .tg.sv{background:var(--blp);border-color:var(--bl);color:var(--blk)}
 .tg.sv.neg{background:none;border-color:var(--red);color:var(--red)}
 .list details{font-size:14px;color:var(--soft)}
@@ -612,7 +613,7 @@ function hero(B) {
         <span class="k">La liana giusta oggi</span>
         <div><b>${esc(b.vend)}</b><small>${esc(b.nome)}</small></div>
         ${b.url ? `<a class="cta" href="${esc(b.url)}" rel="noopener nofollow" target="_blank">Vai all'offerta ↗</a>` : ''}
-        <div class="chips"><span class="chip">${b.mesi ? 'Bloccato ' + b.mesi + ' mesi' : 'Prezzo fisso'}</span><span class="chip ${b.penale ? 'ko' : 'ok'}">${b.penale ? 'Penale di uscita' : 'Nessuna penale'}</span><span class="chip">Circa ${eur(b.tot / 12)} € al mese</span></div>
+        <div class="chips"><span class="chip">${b.mesi ? 'Bloccato ' + b.mesi + ' mesi' : 'Prezzo fisso'}</span><span class="chip ${b.penale ? 'ko' : 'ok'}">${b.penale ? 'Penale di uscita' : 'Nessuna penale'}</span>${(b.avvisi || []).map(a => `<span class="chip av">${esc(a)}</span>`).join('')}<span class="chip">Circa ${eur(b.tot / 12)} € al mese</span></div>
       </div>
     </article>`;
   }).join('');
@@ -648,6 +649,7 @@ function card(x, i, m, att, fuori) {
     <div class="ofb"><div class="lft"><div class="chips2">
       ${x.tipo === 'fisso' ? `<span class="tg">${x.mesi ? 'Bloccato ' + x.mesi + ' mesi' : 'Durata in scheda'}</span>` : '<span class="tg">Cambia ogni mese</span>'}
       ${x.penale ? '<span class="tg ko">Penale di uscita</span>' : '<span class="tg ok">Nessuna penale</span>'}
+      ${(x.avvisi || []).map(a => `<span class="tg av">${esc(a)}</span>`).join('')}
       ${sv}
     </div><details><summary><svg class="chev" style="width:20px;height:20px" aria-hidden="true"><use href="#i-chev"/></svg>Dettagli</summary><ul>${det}</ul></details></div>${x.url ? `<a class="cta" href="${esc(x.url)}" rel="noopener nofollow" target="_blank">Vai all'offerta ↗</a>` : ''}</div>
   </article>`;
