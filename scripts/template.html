@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{if(localStorage.getItem('giungla-tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<meta name="claude:search" content="Comparatore indipendente e simpatico delle offerte luce e gas per le famiglie italiane, basato sugli open data ufficiali ARERA e aggiornato ogni notte. Su una giungla verde con un grande tucano diffidente, due pannelli a palette in stile aeroporto mostrano il prezzo di oggi per luce e gas su una liana che separa il buon prezzo dal caro, con l'offerta migliore. Sotto, una classifica chiara tra piante carnivore illustrate, felci e foglie di palma.">
+<meta name="claude:search" content="Comparatore indipendente e simpatico delle offerte luce e gas per le famiglie italiane, basato sugli open data ufficiali ARERA e aggiornato più volte al giorno. Su una giungla verde con un grande tucano diffidente, due pannelli a palette in stile aeroporto mostrano il prezzo di oggi per luce e gas su una liana che separa il buon prezzo dal caro, con l'offerta migliore. Sotto, una classifica chiara tra piante carnivore illustrate, felci e foglie di palma.">
 __HEAD__
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -108,6 +108,20 @@ html{scroll-padding-top:72px}
 .patto{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
 .patto li{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0b0b0b;border:2px solid #0b0b0b;border-radius:999px;padding:5px 13px 5px 9px;font-weight:800;font-size:14px;animation:su .5s ease-out both}
 .patto li::before{content:"";width:16px;height:16px;border-radius:6px;background:var(--gr) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%230b0b0b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;border:1.5px solid #0b0b0b}
+.stato{position:absolute;top:clamp(4px,1vw,12px);right:0;z-index:2;display:flex;align-items:center;gap:10px;background:#fff;color:#0b0b0b;border:2px solid #0b0b0b;border-radius:16px;padding:9px 14px 9px 12px;box-shadow:4px 4px 0 #0b0b0b;animation:su .5s ease-out .2s both}
+.stato b{display:block;font-size:14px;line-height:1.2}
+.stato small{display:block;font-size:12.5px;font-weight:600;opacity:.75;line-height:1.25}
+.stato .pt{flex:none;width:11px;height:11px;border-radius:50%;background:#9aa09d;position:relative}
+.stato.oggi .pt{background:var(--gr);box-shadow:0 0 0 2px #0b0b0b}
+.stato.oggi .pt::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--gr);animation:battito 2.2s ease-out infinite}
+@keyframes battito{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@media(min-width:900px){.patto{flex-wrap:nowrap;width:max-content}}
+@media(max-width:899px){.stato{position:static;display:inline-flex;margin-top:16px;box-shadow:3px 3px 0 #0b0b0b}}
+:root[data-theme=dark] .patto li,:root[data-theme=dark] .stato,:root[data-theme=dark] .hdots button{background:#0b0b0b;color:#fff;border-color:#0b0b0b}
+:root[data-theme=dark] .stato{box-shadow:4px 4px 0 #fff}
+:root[data-theme=dark] .hdots button.on{background:#fff;color:#0b0b0b;border-color:#fff}
+:root[data-theme=dark] .nome{background:#fff;color:#0b0b0b}
+:root[data-theme=dark] .stato.oggi .pt{box-shadow:0 0 0 2px #fff}
 .patto li:nth-child(2){animation-delay:.08s}.patto li:nth-child(3){animation-delay:.16s}
 .hcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(26px,4vw,48px)}
 .hc{--hot:light-dark(#0b0b0b,#323634);background:var(--card);color:var(--ink);border:3px solid #0b0b0b;border-radius:22px;padding:clamp(16px,2.4vw,26px);box-shadow:6px 6px 0 #0b0b0b;display:grid;gap:14px;animation:su .5s ease-out both}
@@ -172,9 +186,10 @@ html{scroll-padding-top:72px}
   <div class="wrap">
     <div class="htxt">
       <h1>Districati nella <span class="nome">giungla delle bollette</span></h1>
-      <p class="sub">Ogni notte controlliamo tutte le offerte pubblicate su ARERA e ti diciamo quanto si paga oggi, se è un buon prezzo e chi lo offre.</p>
-      <ul class="patto"><li>Nessuno sponsor</li><li>Nessuna commissione</li><li>Dati ufficiali ARERA ogni notte</li></ul>
+      <p class="sub">Ogni giorno controlliamo tutte le offerte pubblicate su ARERA e ti diciamo quanto si paga oggi, se è un buon prezzo e chi lo offre.</p>
+      <ul class="patto"><li>Nessuno sponsor</li><li>Nessuna commissione</li><li>Dati ufficiali ARERA ogni giorno</li></ul>
     </div>
+    <div class="stato" id="stato" role="status"><span class="pt" aria-hidden="true"></span><div><b id="st1"></b><small id="st2"></small></div></div>
     <div class="hcards" id="hcards"></div>
     <div class="hdots" id="hdots" role="group" aria-label="Scegli luce o gas"><button type="button" data-h="0" class="on">Luce</button><button type="button" data-h="1">Gas</button></div>
   </div>
@@ -408,7 +423,7 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
   <div class="wrap">
     <h2>Come funziona</h2>
     <div class="steps">
-      <div class="stp box"><svg viewBox="0 0 150 230" aria-hidden="true"><use href="#p-sar"/></svg><h3>Raccogliamo tutto</h3><p>Ogni notte scarichiamo dal Portale Offerte di ARERA tutte le offerte che i fornitori sono obbligati a pubblicare. Oggi sono <b id="n-tot"></b>.</p></div>
+      <div class="stp box"><svg viewBox="0 0 150 230" aria-hidden="true"><use href="#p-sar"/></svg><h3>Raccogliamo tutto</h3><p>Ogni giorno scarichiamo dal Portale Offerte di ARERA tutte le offerte che i fornitori sono obbligati a pubblicare. Oggi sono <b id="n-tot"></b>.</p></div>
       <div class="stp box"><svg viewBox="0 0 220 170" aria-hidden="true"><use href="#p-dio"/></svg><h3>Evitiamo le piante carnivore</h3><p>Togliamo le offerte con trappole o condizioni: riservate a soci, legate ad altri servizi, con prezzi che salgono dopo pochi mesi. Ne restano <b id="n-ok"></b> confrontabili.</p></div>
       <div class="stp box"><svg viewBox="0 0 130 210" aria-hidden="true"><use href="#p-nep"/></svg><h3>Ti diamo il prezzo vero</h3><p>Sommiamo prezzo e quota fissa sui tuoi consumi e mettiamo in fila le offerte. Nessuno ci paga per stare in cima.</p></div>
     </div>
@@ -735,7 +750,16 @@ hc.addEventListener('scroll', () => { const k = Math.round(hc.scrollLeft / Math.
 hd.forEach((b, i) => b.addEventListener('click', () => hc.scrollTo({left: i ? hc.scrollWidth : 0, behavior: 'smooth'})));
 document.querySelectorAll('.seg').forEach(g => { g.insertAdjacentHTML('afterbegin', '<span class="pill" aria-hidden="true"></span>'); g.style.setProperty('--n', g.querySelectorAll('button').length); });
 $('cd').textContent = eur(D.cdispd, 4);
-$('agg').textContent = 'Dati del Portale Offerte del ' + dataIt(D.aggiornato) + ', aggiornati ogni notte.';
+{
+  const g = new Date(D.generato.replace(' ', 'T')), o = new Date(), ieri = new Date(o - 864e5);
+  const stesso = (a, b) => a.toDateString() === b.toDateString();
+  const ora = g.toLocaleTimeString('it-IT', {hour: '2-digit', minute: '2-digit'});
+  const quando = stesso(g, o) ? 'oggi' : stesso(g, ieri) ? 'ieri' : 'il ' + g.toLocaleDateString('it-IT', {day: 'numeric', month: 'long'});
+  $('st1').textContent = `Controllato ${quando} alle ${ora}`;
+  $('st2').textContent = `Offerte ARERA del ${dataIt(D.aggiornato)}`;
+  $('stato').classList.toggle('oggi', stesso(g, o));
+}
+$('agg').textContent = 'Dati del Portale Offerte del ' + dataIt(D.aggiornato) + ', controllati tre volte al giorno.';
 $('fonti').textContent = [D.indici?.pun?.fonte, D.indici?.psv?.fonte].filter(Boolean).join('; ') || 'non disponibili';
 const totEsc = ['luce', 'gas'].reduce((a, m) => a + Object.values(D.esclusi[m]).reduce((x, y) => x + y, 0), 0);
 const nonDom = (D.esclusi.luce['non domestica'] || 0) + (D.esclusi.gas['non domestica'] || 0);

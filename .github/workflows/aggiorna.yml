@@ -2,7 +2,7 @@ name: Aggiorna offerte
 
 on:
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 5,11,17 * * *"
   workflow_dispatch:
     inputs:
       settimane:

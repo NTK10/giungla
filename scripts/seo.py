@@ -86,7 +86,7 @@ def faq(r):
               "No. Confrontiamo solo la spesa per la vendita: prezzo dell'energia e quota fissa del venditore, con gli sconti automatici come domiciliazione o bolletta online. "
               "Trasporto, oneri di sistema, accise e IVA sono uguali con qualsiasi fornitore, quindi non cambiano la classifica."))
     q.append(("Da dove vengono i dati e ogni quanto si aggiornano?",
-              f"Dagli open data ufficiali del Portale Offerte di ARERA, dove i venditori sono obbligati a pubblicare le loro offerte. Li scarichiamo ogni notte: oggi sono {mig(r['tot'])} offerte, di cui {mig(r['ok'])} confrontabili."))
+              f"Dagli open data ufficiali del Portale Offerte di ARERA, dove i venditori sono obbligati a pubblicare le loro offerte. Li controlliamo tre volte al giorno: oggi sono {mig(r['tot'])} offerte, di cui {mig(r['ok'])} confrontabili."))
     q.append(("Chi vi paga? Le offerte in cima sono sponsorizzate?",
               "Nessuno. Non ci sono sponsor, commissioni o link di affiliazione: i link portano direttamente al sito del fornitore. L'ordine dipende solo dal prezzo."))
     return q
@@ -108,7 +108,7 @@ def jsonld(r, q):
          "isPartOf": {"@id": URL + "#sito"}, "dateModified": d, "primaryImageOfPage": URL + "og.png"},
         {"@type": "FAQPage", "@id": URL + "#faq", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in q]},
         {"@type": "Dataset", "@id": URL + "#dati", "name": "Offerte luce e gas per le famiglie, elaborate dagli open data ARERA",
-         "description": "Offerte del mercato libero per clienti domestici con prezzo reale calcolato, aggiornate ogni notte.",
+         "description": "Offerte del mercato libero per clienti domestici con prezzo reale calcolato, aggiornate ogni giorno.",
          "url": URL, "dateModified": d, "inLanguage": "it-IT", "creator": {"@id": URL + "#org"}, "isBasedOn": "https://www.ilportaleofferte.it/",
          "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": URL + "dati.json"}},
     ]
@@ -124,7 +124,7 @@ def descrizione(r):
     s = f"Oggi {data_it(r['giorno'])}"
     if r["pl"] and r["pg"]:
         s += f" il miglior prezzo fisso è {eur(r['pl'])} €/kWh per la luce e {eur(r['pg'])} €/Smc per il gas, quota fissa compresa."
-    return s + " Tutte le offerte ARERA ogni notte, senza sponsor e senza commissioni."
+    return s + " Tutte le offerte ARERA ogni giorno, senza sponsor e senza commissioni."
 
 
 def testa(r, q):
@@ -152,7 +152,7 @@ def sitemap(r):
 
 def llms(r, q):
     righe = [f"# {NOME}", "",
-             "> Comparatore indipendente delle offerte luce e gas per le famiglie italiane. Usa gli open data ufficiali del Portale Offerte di ARERA, si aggiorna ogni notte, non ha sponsor, commissioni o link di affiliazione.", "",
+             "> Comparatore indipendente delle offerte luce e gas per le famiglie italiane. Usa gli open data ufficiali del Portale Offerte di ARERA, si aggiorna più volte al giorno, non ha sponsor, commissioni o link di affiliazione.", "",
              f"Aggiornato il {data_it(r['giorno'])}. Pagina: {URL}", "",
              "## Migliori offerte a prezzo fisso di oggi", "",
              "Senza penale, valide in tutta Italia, quota fissa compresa. Luce su 2.700 kWh all'anno, gas su 1.400 Smc all'anno. Sono esclusi trasporto, oneri, accise e IVA, uguali per tutti i fornitori.", ""]

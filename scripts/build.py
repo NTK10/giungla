@@ -9,6 +9,7 @@ import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import seo
@@ -418,7 +419,7 @@ def main():
     ap.add_argument("--storico", type=int, default=0, help="ricostruisce lo storico scaricando N settimane passate")
     ap.add_argument("--anteprima", action="store_true", help="se lo storico è corto usa dati di esempio nel grafico")
     a = ap.parse_args()
-    adesso = dt.datetime.now()
+    adesso = dt.datetime.now(ZoneInfo("Europe/Rome")).replace(tzinfo=None)
     giorno, file = file_locali(a.locale) if a.locale else scarica_open_data(adesso.date())
     if a.locale:
         adesso = dt.datetime.combine(giorno, dt.time(12, 0))
@@ -468,7 +469,7 @@ def main():
     (SITE / "sitemap.xml").write_text(seo.sitemap(rs), encoding="utf-8")
     (SITE / "llms.txt").write_text(seo.llms(rs, domande), encoding="utf-8")
     fonti = "; ".join(x for x in (indici.get("pun", {}).get("fonte"), indici.get("psv", {}).get("fonte")) if x) or "non disponibili"
-    agg = f"Dati del Portale Offerte del {seo.data_it(giorno)}, aggiornati ogni notte."
+    agg = f"Dati del Portale Offerte del {seo.data_it(giorno)}, controllati tre volte al giorno."
     lc = legale.genera(ROOT, SITE, logo, TEMPLATE.read_text(encoding="utf-8"), (ROOT / "scripts" / "fronde.svg").read_text(encoding="utf-8"), agg, fonti)
     pagina = TEMPLATE.read_text(encoding="utf-8").replace("__FONT__", legale.FONT).replace("__EMAIL__", html.escape(lc["email"])).replace("__STATS__", legale.statistiche(lc)).replace("__HEAD__", seo.testa(rs, domande)).replace("__FAQ__", seo.sezione_faq(domande)).replace("__LOGO__", logo).replace("__PIANTE__", (ROOT / "scripts" / "piante.svg").read_text(encoding="utf-8") + (ROOT / "scripts" / "fronde.svg").read_text(encoding="utf-8")).replace("__DATI__", js.replace("</", "<\\/"))
     (SITE / "index.html").write_text(pagina, encoding="utf-8")
