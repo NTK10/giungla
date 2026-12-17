@@ -262,7 +262,7 @@ def mesi_blocco(o):
     return None
 
 
-def avvisi(mod, sconti_applicati):
+def avvisi(mod, sconti_applicati, pagamenti=()):
     out = []
     canali = {CANALI.get(m, "Altro") for m in mod}
     if not {"Online", "Qualsiasi canale"} & canali:
@@ -275,7 +275,9 @@ def avvisi(mod, sconti_applicati):
         else:
             out.append("Non attivabile online")
     testo = " ".join(sconti_applicati)
-    if re.search(r"sdd|sepa|rid\b|domicili|addebito", testo, re.I):
+    if pagamenti and set(pagamenti) <= {"01", "02"}:
+        out.append("Solo con addebito sul conto")
+    elif re.search(r"sdd|sepa|rid\b|domicili|addebito", testo, re.I):
         out.append("Prezzo con addebito sul conto")
     if re.search(r"bollett|fattur|e-?mail|digital|elettronic|web", testo, re.I):
         out.append("Prezzo con bolletta via email")
@@ -283,7 +285,7 @@ def avvisi(mod, sconti_applicati):
 
 
 def elabora(path, mercato, adesso):
-    offerte, esclusi = [], {}
+    offerte, esclusi, pag_cnt = [], {}, {}
     for o in carica(path):
         motivo = motivo_esclusione(o, adesso, mercato)
         if motivo:
@@ -312,6 +314,8 @@ def elabora(path, mercato, adesso):
         if regioni and len(regioni) >= 20:
             regioni = None
         mod = [m.text for m in o.findall("DettaglioOfferta/ModalitaAttivazione/MODALITA")]
+        pag = sorted({x.text.strip() for x in o.iter("MODALITA_PAGAMENTO") if x.text and x.text.strip()})
+        pag_cnt[",".join(pag) or "nessuno"] = pag_cnt.get(",".join(pag) or "nessuno", 0) + 1
         car = o.find("CaratteristicheOfferta")
         cmin = num(t(car, "CONSUMO_MIN"), 0) if car is not None else 0
         cmax = num(t(car, "CONSUMO_MAX"), 0) if car is not None else 0
@@ -339,8 +343,9 @@ def elabora(path, mercato, adesso):
             "cmin": cmin,
             "cmax": cmax,
             "sconti": sc,
-            "avvisi": avvisi(mod, sc),
+            "avvisi": avvisi(mod, sc, pag),
         })
+    print(f"  {mercato}, metodi di pagamento dichiarati: {dict(sorted(pag_cnt.items()))}")
     visti, uniche = {}, []
     for x in sorted(offerte, key=lambda x: (len(x["nome"]), x["nome"])):
         k = (x["piva"], x["tipo"], round(x["unit"], 4), x["fisso"], x["penale"], x["extra"], tuple(x["regioni"] or []))
