@@ -500,17 +500,19 @@ PAGINA_COME = """<!DOCTYPE html>
 .ph p{{font-weight:600;margin:12px 0 0;font-size:clamp(17px,1.8vw,19px);max-width:60ch}}
 .ph .palm{{right:-30px;top:-30px;width:300px;color:#00804b;transform:rotate(8deg) scaleX(-1)}}
 .ph .cta{{margin-top:20px}}
-.ph{{padding-bottom:clamp(64px,8vw,120px)}}
-.ph .wrap{{min-height:clamp(240px,24vw,340px)}}
+.ph{{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(110px,12vw,180px)}}
+.ph .wrap{{display:flex;align-items:center;min-height:clamp(220px,22vw,340px)}}
+.ph .prato{{position:absolute;left:0;bottom:-2px;height:clamp(110px,12vw,180px);aspect-ratio:1855/360;background:url(prato.webp) no-repeat left bottom/100% 100%;-webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);mask-image:linear-gradient(90deg,#000 93%,transparent);z-index:0;pointer-events:none}}
 .ph .htx{{max-width:min(640px,56%)}}
-.ph .tuc{{position:absolute;right:0;bottom:0;width:clamp(320px,38vw,560px);height:auto;z-index:0;pointer-events:none}}
-@media(max-width:760px){{.ph{{padding-bottom:210px}}.ph .wrap{{min-height:0}}.ph .htx{{max-width:100%}}.ph .tuc{{width:250px}}}}
+.ph .tuc{{position:absolute;right:0;bottom:0;z-index:1;width:clamp(320px,38vw,560px);height:auto;pointer-events:none}}
+@media(max-width:760px){{.ph{{padding-bottom:210px}}.ph .wrap{{min-height:0}}.ph .htx{{max-width:100%}}.ph .tuc{{width:250px}}.ph .prato{{height:90px}}}}
 </style>
 </head>
 <body>
 {sprite}
 {header}
 <section class="ph band">
+  <div class="prato" aria-hidden="true"></div>
   <img class="tuc" src="tucano-lente.webp" width="1000" height="811" alt="Il tucano della giungla controlla le offerte con la lente d'ingrandimento">
   <div class="wrap"><div class="htx"><h1>Come funziona</h1><p>Da dove vengono i dati, come calcoliamo il prezzo reale e quali offerte lasciamo fuori. In fondo le domande più frequenti.</p><a class="cta" href="./#classifica">Vai alla classifica di oggi</a></div></div>
 </section>
@@ -644,7 +646,8 @@ def main():
     (SITE / "index.html").write_text(pagina, encoding="utf-8")
     come = pagina_come(pagina, corpo_come.replace("__PIANTE__", ""), luce, gas, {"luce": esc_l, "gas": esc_g}, pe.get("cdispd", 0), domande, lc, agg, fonti, logo)
     (SITE / "come-funziona.html").write_text(come, encoding="utf-8")
-    (SITE / "tucano-lente.webp").write_bytes((ROOT / "scripts" / "tucano-lente.webp").read_bytes())
+    for f in ("tucano-lente.webp", "prato.webp"):
+        (SITE / f).write_bytes((ROOT / "scripts" / f).read_bytes())
     (SITE / "CNAME").write_text("lagiungladellebollette.it\n", encoding="utf-8")
     print(f"Sito generato in {SITE} con i dati del {giorno:%d/%m/%Y}")
 
