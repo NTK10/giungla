@@ -262,6 +262,11 @@ def mesi_blocco(o):
     return None
 
 
+def dominio(u):
+    h = re.sub(r"^https?://", "", (u or "").strip().lower()).split("/")[0].replace("www.", "")
+    return h, ".".join(h.split(".")[-2:])
+
+
 def avvisi(mod, sconti_applicati, pagamenti=()):
     out = []
     canali = {CANALI.get(m, "Altro") for m in mod}
@@ -322,6 +327,9 @@ def elabora(path, mercato, adesso):
         url = t(o, "DettaglioOfferta/Contatti/URL_OFFERTA") or t(o, "DettaglioOfferta/Contatti/URL_SITO_VENDITORE") or ""
         if url and not url.startswith("http"):
             url = "https://" + url if "." in url else ""
+        h_off, b_off = dominio(url)
+        h_ven, b_ven = dominio(t(o, "DettaglioOfferta/Contatti/URL_SITO_VENDITORE"))
+        via = h_off if url and b_ven and "." in h_off and b_off != b_ven else None
         offerte.append({
             "cod": t(o, "IdentificativiOfferta/COD_OFFERTA"),
             "piva": t(o, "IdentificativiOfferta/PIVA_UTENTE"),
@@ -338,6 +346,8 @@ def elabora(path, mercato, adesso):
             "canale_note": t(o, "DettaglioOfferta/ModalitaAttivazione/DESCRIZIONE"),
             "web": bool({"01", "02"} & set(mod)),
             "url": url,
+            "via": via,
+            "sito": h_ven if via else None,
             "scade": data_ora(t(o, "ValiditaOfferta/DATA_FINE")).strftime("%Y-%m-%d"),
             "regioni": regioni,
             "cmin": cmin,

@@ -284,6 +284,43 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
 .more button{min-height:46px;padding:0 20px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .more button:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--sh)}
 .list details ul{margin:6px 0 0;padding-left:18px}
+.azi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.cfb{min-height:40px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s,color .2s,transform .15s}
+.cfb::before{content:"";width:14px;height:14px;border:2px solid currentColor;border-radius:4px;flex:none}
+.cfb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cfb[aria-pressed=true]::before{background:var(--gr);border-color:var(--gr)}
+.cfb:disabled{opacity:.4;cursor:not-allowed}
+.cfb:not(:disabled):active{transform:scale(.96)}
+.of.sel{outline:3px dashed var(--bl);outline-offset:3px}
+.cmpbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(760px,calc(100vw - 24px));background:var(--ink);color:var(--bg);border:2px solid #0b0b0b;border-radius:18px;box-shadow:5px 5px 0 var(--gr);padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;animation:su .3s ease-out}
+.cmpbar[hidden]{display:none}
+.cmpbar .n{font-weight:800;font-size:14px;white-space:nowrap}
+.cmpch{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 200px}
+.cmpch button{border:1.5px solid var(--bg);background:none;color:var(--bg);border-radius:999px;padding:2px 6px 2px 10px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center;max-width:220px}
+.cmpch button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmpch button b{font-size:15px;line-height:1}
+.cmpbar .cta{min-height:40px}
+.cmpbar .cta:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.cmpbar .lnk{background:none;border:0;color:var(--bg);text-decoration:underline;font-weight:600;cursor:pointer;min-height:40px}
+@media(max-width:640px){.cmpbar{bottom:auto;top:calc(var(--th,64px) + 8px);flex-wrap:nowrap;padding:8px 10px}.cmpch{display:none}.cmpbar .cta{flex:1;font-size:15px;padding:0 10px}.azi{width:100%;flex-wrap:nowrap}.azi .cfb{flex:1;justify-content:center;min-height:46px}.azi .cta{flex:2;width:auto}.cmpg{grid-template-columns:5.8em repeat(var(--k),minmax(150px,1fr));min-width:0}.cfb{font-size:13px;white-space:nowrap;padding:0 10px}}
+.cmpd{width:min(1120px,96vw);max-height:92vh;padding:0;border:3px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:8px 8px 0 var(--gr)}
+.cmpd::backdrop{background:rgba(0,0,0,.6)}
+.cmpd[open]{animation:su .3s ease-out}
+.cmph{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--card);z-index:3}
+.cmph h2{font-size:clamp(22px,3vw,30px)}
+.cmph button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;font-weight:800;cursor:pointer;flex:none}
+.cmpb{overflow:auto;max-height:calc(92vh - 82px)}
+.cmpg{display:grid;grid-template-columns:minmax(8.5em,max-content) repeat(var(--k),minmax(190px,1fr))}
+.cmpg>div{padding:10px 14px;border-bottom:1px solid color-mix(in srgb,var(--line) 25%,transparent);font-size:15px}
+.cmpg .lb{font-weight:600;font-size:13px;color:var(--soft);position:sticky;left:0;background:var(--card);z-index:1}
+.cmpg .hd{font-weight:800;font-size:19px;line-height:1.15;padding-top:16px}
+.cmpg .hd small{display:block;font-weight:600;font-size:13px;color:var(--soft);margin-top:2px}
+.cmpg .hd .rk{width:34px;height:34px;font-size:15px;margin-bottom:8px}
+.cmpg .vin{background:var(--grp)}
+.cmpg .cbig{font-size:26px;font-weight:800;line-height:1.1}
+.cmpg .chips2{gap:4px}.cmpg .tg{white-space:normal}
+.cmpg .cta{min-height:40px;padding:0 14px}
+@media(max-width:640px){.cmpg{grid-template-columns:5.8em repeat(var(--k),minmax(150px,1fr))}.cmpg>div{padding:8px 10px;font-size:14px}.cmpg .cbig{font-size:21px}}
 .empty{padding:20px;border:2px dashed var(--line);border-radius:16px;color:var(--soft)}
 .cl .dro{display:none}
 .consb{display:grid;gap:16px}
@@ -520,6 +557,9 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
   </div>
 </footer>
 
+<div class="cmpbar" id="cmpbar" role="region" aria-label="Offerte da confrontare" hidden><span class="n" id="cmpn"></span><div class="cmpch" id="cmpch"></div><button type="button" class="cta" id="cmpgo">Confronta</button><button type="button" class="lnk" id="cmpx">Svuota</button></div>
+<dialog class="cmpd" id="cmpd" aria-labelledby="cmpt"><div class="cmph"><h2 id="cmpt">Confronto</h2><button type="button" id="cmpc" aria-label="Chiudi il confronto">×</button></div><div class="cmpb" id="cmpbody"></div></dialog>
+
 <script id="dati" type="application/json">__DATI__</script>
 <script>
 {
@@ -535,7 +575,9 @@ const dataIt = s => { const [y, m, g] = s.split('-').map(Number); return new Dat
 const mese = s => { if (!s) return ''; const [y, m] = s.split('-').map(Number); return MESI[m - 1] + ' ' + y; };
 const num = v => { const x = parseFloat(String(v).replace(',', '.')); return isFinite(x) ? x : null; };
 const pun = D.indici?.pun?.valore ?? null, psv = D.indici?.psv?.valore ?? null, lam = D.lambda ?? 0.1;
-const S = {m: 'luce', k: 'fisso', v: 'u', n: 5, r: 'mese'};
+const S = {m: 'luce', k: 'fisso', v: 'u', n: 5, r: 'mese', cmp: []};
+const MAXC = 3;
+let TUTTE = [], CTX = {};
 const ico = m => `<svg class="ic"><use href="#i-${m}"/></svg>`;
 const uni = m => m === 'luce' ? 'kWh' : 'Smc';
 const fl = txt => `<span class="fl" role="img" aria-label="${esc(txt)}">${[...txt].map(ch => `<i class="${/[0-9]/.test(ch) ? '' : 'p'}" aria-hidden="true">${esc(ch)}</i>`).join('')}</span>`;
@@ -639,10 +681,13 @@ function card(x, i, m, att, fuori) {
     x.una ? 'Costo una tantum: ' + eur(x.una) + ' €' : '',
     `Si attiva fino al ${esc(dataIt(x.scade))}, tramite ${esc(x.canali.join(', ').toLowerCase())}`,
     fuori.length ? 'Non disponibile in: ' + esc(fuori.join(', ')) : '',
+    x.via ? `Il link porta a ${esc(x.via)}, non al sito del fornitore${x.sito ? ' (' + esc(x.sito) + ')' : ''}` : '',
     x.vo && x.vo.tot ? `<div class="dv">Stima all'anno: <b>${eur(x.tot)} €</b> di vendita` + Object.entries(x.vo).filter(([k]) => k !== 'tot').map(([k, v]) => ` + ${eur(v)} € ${NOMIV[k]}`).join('') + ` = <b>${eur(x.tot + x.vo.tot)} €</b></div>` : '',
     'Codice offerta ' + esc(x.cod)
   ].filter(Boolean).map(s => `<li>${s}</li>`).join('');
-  return `<article class="of box${i === 0 ? ' n1' : ''}" style="--d:${i % 5}">
+  const sel = S.cmp.includes(x.cod), pieno = !sel && S.cmp.length >= MAXC;
+  const cfb = `<button type="button" class="cfb" data-cod="${esc(x.cod)}" aria-pressed="${sel}"${pieno ? ' disabled title="Puoi confrontare al massimo 3 offerte"' : ''}>${sel ? 'Nel confronto' : 'Confronta'}</button>`;
+  return `<article class="of box${i === 0 ? ' n1' : ''}${sel ? ' sel' : ''}" style="--d:${i % 5}">
     <div class="rk">${i + 1}</div>
     <div><div class="vn">${esc(x.vend)}</div><div class="nm">${esc(x.nome)}</div></div>
     <div class="pz"><b>${esc(p.t)}</b><span>${esc(p.u)}</span></div>
@@ -651,8 +696,50 @@ function card(x, i, m, att, fuori) {
       ${x.penale ? '<span class="tg ko">Penale di uscita</span>' : '<span class="tg ok">Nessuna penale</span>'}
       ${(x.avvisi || []).map(a => `<span class="tg av">${esc(a)}</span>`).join('')}
       ${sv}
-    </div><details><summary><svg class="chev" style="width:20px;height:20px" aria-hidden="true"><use href="#i-chev"/></svg>Dettagli</summary><ul>${det}</ul></details></div>${x.url ? `<a class="cta" href="${esc(x.url)}" rel="noopener nofollow" target="_blank">Vai all'offerta ↗</a>` : ''}</div>
+    </div><details><summary><svg class="chev" style="width:20px;height:20px" aria-hidden="true"><use href="#i-chev"/></svg>Dettagli</summary><ul>${det}</ul></details></div><div class="azi">${cfb}${x.url ? `<a class="cta" href="${esc(x.url)}" rel="noopener nofollow" target="_blank">Vai all'offerta ↗</a>` : ''}</div></div>
   </article>`;
+}
+
+function barra() {
+  const sel = S.cmp.map(k => TUTTE.find(x => x.cod === k)).filter(Boolean);
+  if (sel.length !== S.cmp.length) S.cmp = sel.map(x => x.cod);
+  const bar = $('cmpbar');
+  bar.hidden = !sel.length;
+  if (!sel.length) return;
+  $('cmpn').textContent = `${sel.length} di ${MAXC}`;
+  $('cmpch').innerHTML = sel.map(x => `<button type="button" data-tolgo="${esc(x.cod)}" aria-label="Togli ${esc(x.vend)} dal confronto"><span>${esc(x.vend)}</span><b aria-hidden="true">×</b></button>`).join('');
+  $('cmpgo').disabled = sel.length < 2;
+  $('cmpgo').textContent = sel.length < 2 ? 'Scegline almeno 2' : `Confronta ${sel.length} offerte`;
+}
+
+function confronto() {
+  const {m, c, att} = CTX, u = uni(m), sc = scelte();
+  const sel = S.cmp.map(k => TUTTE.find(x => x.cod === k)).filter(Boolean).map(x => ({...x, r: TUTTE.indexOf(x) + 1, vo: vociBolletta(x, m, c, CTX.reg, sc)}));
+  if (sel.length < 2) return;
+  const anno = x => x.tot + x.vo.tot, min = Math.min(...sel.map(anno));
+  const et = etichetta(m, sc), cl = x => anno(x) === min ? ' vin' : '';
+  const righe = [
+    ['', x => `<div class="rk">${x.r}</div>${esc(x.vend)}<small>${esc(x.nome)}</small>`, 'hd'],
+    ["All'anno", x => `<span class="cbig">${eur(anno(x))} €</span>`],
+    ['Differenza', x => anno(x) === min ? '<b>La più conveniente</b>' : `+${eur(anno(x) - min)} € l'anno`],
+    ['Al mese', x => `${eur(anno(x) / 12)} €`],
+    ['Prezzo reale', x => x.tipo === 'fisso' ? `${eur(reale(x) + x.vo.tot / x.c, 3)} €/${u}` : `${m === 'luce' ? 'PUN' : 'PSV'} ${x.unit < 0 ? '−' : '+'} ${eur(Math.abs(reale(x)), 3)} €/${u}`],
+    ['Listino', x => x.tipo === 'fisso' ? `${eur(x.unit, 4)} €/${u}` : `${m === 'luce' ? 'PUN' : 'PSV'} ${x.unit < 0 ? '−' : '+'} ${eur(Math.abs(x.unit), 4)} €/${u}`],
+    ['Quota fissa', x => `${eur(x.fisso / 12, 2)} € al mese`],
+    ['Prezzo', x => x.tipo === 'fisso' ? (x.mesi ? `Bloccato ${x.mesi} mesi` : 'Fisso, durata in scheda') : 'Cambia ogni mese'],
+    ['Penale di uscita', x => x.penale ? '<span class="tg ko">Sì</span>' : '<span class="tg ok">No</span>'],
+    ['Condizioni', x => (x.avvisi || []).length ? `<div class="chips2">${x.avvisi.map(a => `<span class="tg av">${esc(a)}</span>`).join('')}</div>` : 'Nessuna segnalata'],
+    sel.some(x => x.sconti.length) && ['Sconti inclusi', x => x.sconti.length ? esc(x.sconti.join(', ')) : 'Nessuno'],
+    sel.some(x => x.una) && ['Una tantum', x => x.una ? eur(x.una) + ' €' : 'Nessuno'],
+    ['Come si attiva', x => esc(x.canali.join(', '))],
+    ['Si attiva fino al', x => esc(dataIt(x.scade))],
+    att !== null && ['Rispetto alla tua bolletta', x => att - x.tot >= 0 ? `Risparmi ${eur(att - x.tot)} € l'anno` : `${eur(x.tot - att)} € l'anno in più`],
+    ['Codice offerta', x => `<small style="overflow-wrap:anywhere">${esc(x.cod)}</small>`],
+    ['', x => x.url ? `<a class="cta" href="${esc(x.url)}" rel="noopener nofollow" target="_blank">Vai all'offerta ↗</a>${x.via ? `<small style="display:block;margin-top:6px;color:var(--soft)">porta a ${esc(x.via)}</small>` : ''}` : ''],
+  ].filter(Boolean);
+  $('cmpt').textContent = `Confronto ${m === 'luce' ? 'luce' : 'gas'}, ${eur(c)} ${u} l'anno`;
+  $('cmpbody').innerHTML = `<div class="cmpg" style="--k:${sel.length}">` + righe.map(([l, f, k]) => `<div class="lb">${esc(l)}</div>` + sel.map(x => `<div class="${k || ''}${cl(x)}">${f(x)}</div>`).join('')).join('') + `</div><p class="hint" style="padding:10px 14px 16px">Prezzi ${esc(et)}. In verde l'offerta più conveniente tra quelle scelte.</p>`;
+  if (!$('cmpd').open) $('cmpd').showModal();
 }
 
 function anima() {
@@ -795,7 +882,9 @@ function render() {
   const key = ['luce', 'gas'].map(m => B[m] ? B[m].cod + reale(B[m]).toFixed(3) : '').join('|');
   if (key !== ultimo) { hero(B); anima(); mercato(B); ultimo = key; }
   const m = S.m, u = uni(m);
-  const L = scegli(m, S.k, c[m], f, S.n + 1);
+  TUTTE = scegli(m, S.k, c[m], f, 1e4);
+  CTX = {m, c: c[m], att: att[m], reg: f.reg};
+  const L = TUTTE.slice(0, S.n + 1).map(x => ({...x}));
   const altre = L.length > S.n;
   L.length = Math.min(L.length, S.n);
   $('t-luce').setAttribute('aria-pressed', m === 'luce'); $('t-gas').setAttribute('aria-pressed', m === 'gas');
@@ -813,6 +902,7 @@ function render() {
   $('lista').innerHTML = L.length ? L.map((x, i) => card(x, i, m, att[m], fuori(x))).join('') : '<div class="empty">Nessuna offerta con questi filtri. Prova a togliere qualche filtro.</div>';
   $('lista').insertAdjacentHTML('beforeend', altre && S.n < 20 ? '<div class="more"><button type="button" id="piu">Mostra altre 5 offerte</button></div>' : '');
   $('piu')?.addEventListener('click', () => { S.n += 5; render(); });
+  barra();
   syncSeg();
   salva();
 }
@@ -844,17 +934,31 @@ $('n-ok').textContent = eur(D.luce.length + D.gas.length);
 const NOMI_ESC = {'non domestica': 'Per aziende, non per la casa', 'riservata o condizionata': 'Riservate o legate ad altri servizi', 'componenti regolate aggiuntive': 'Con componenti fatturate a parte', 'struttura prezzi complessa': 'Prezzi a scaglioni o che cambiano nel tempo', 'solo locale': 'Valide solo in alcuni comuni', 'solo abbinata': 'Solo insieme luce e gas', 'indice non gestito': 'Legate a indici diversi da PUN e PSV', 'valori fuori scala': 'Con valori anomali', 'dati incompleti': 'Con dati incompleti'};
 $('esclusi').innerHTML = Object.entries(NOMI_ESC).map(([k, n]) => { const v = (D.esclusi.luce[k] || 0) + (D.esclusi.gas[k] || 0); return v ? `<div><span>${esc(n)}</span><b>${eur(v)}</b></div>` : ''; }).join('');
 
-$('t-luce').addEventListener('click', () => { S.m = 'luce'; S.n = 5; render(); });
-$('t-gas').addEventListener('click', () => { S.m = 'gas'; S.n = 5; render(); });
-$('k-fisso').addEventListener('click', () => { S.k = 'fisso'; S.n = 5; render(); });
-$('k-variabile').addEventListener('click', () => { S.k = 'variabile'; S.n = 5; render(); });
+$('t-luce').addEventListener('click', () => { S.m = 'luce'; S.n = 5; S.cmp = []; render(); });
+$('t-gas').addEventListener('click', () => { S.m = 'gas'; S.n = 5; S.cmp = []; render(); });
+$('k-fisso').addEventListener('click', () => { S.k = 'fisso'; S.n = 5; S.cmp = []; render(); });
+$('k-variabile').addEventListener('click', () => { S.k = 'variabile'; S.n = 5; S.cmp = []; render(); });
 document.querySelectorAll('[data-v]').forEach(btn => btn.addEventListener('click', () => { S.v = btn.dataset.v; render(); }));
+$('lista').addEventListener('click', e => {
+  const b = e.target.closest('.cfb');
+  if (!b || b.disabled) return;
+  const k = b.dataset.cod;
+  S.cmp = S.cmp.includes(k) ? S.cmp.filter(x => x !== k) : S.cmp.concat(k).slice(0, MAXC);
+  render();
+});
+$('cmpch').addEventListener('click', e => { const b = e.target.closest('[data-tolgo]'); if (b) { S.cmp = S.cmp.filter(x => x !== b.dataset.tolgo); render(); } });
+$('cmpx').addEventListener('click', () => { S.cmp = []; render(); });
+$('cmpgo').addEventListener('click', confronto);
+$('cmpc').addEventListener('click', () => $('cmpd').close());
+$('cmpd').addEventListener('click', e => { if (e.target === $('cmpd')) $('cmpd').close(); });
 let tmr;
 $('form').addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(render, 250); });
 $('form').addEventListener('submit', e => e.preventDefault());
 render();
 const testa = document.querySelector('.top');
-addEventListener('scroll', () => testa.classList.toggle('small', scrollY > 40), {passive: true});
+const th = () => document.documentElement.style.setProperty('--th', testa.offsetHeight + 'px');
+addEventListener('scroll', () => { testa.classList.toggle('small', scrollY > 40); th(); }, {passive: true});
+th();
 const voci = [...document.querySelectorAll('.top nav a')];
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) voci.forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on) a.parentElement.scrollTo({left: a.offsetLeft - 70, behavior: 'smooth'}); }); }), {rootMargin: '-45% 0px -50% 0px'});
 ['classifica', 'mercato', 'andamento', 'come'].forEach(id => io.observe($(id)));
