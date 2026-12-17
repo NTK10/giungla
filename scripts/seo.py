@@ -106,11 +106,19 @@ def jsonld(r, q):
         {"@type": "WebSite", "@id": URL + "#sito", "name": NOME, "url": URL, "inLanguage": "it-IT", "publisher": {"@id": URL + "#org"}},
         {"@type": "WebPage", "@id": URL + "#pagina", "url": URL, "name": titolo(r), "description": descrizione(r), "inLanguage": "it-IT",
          "isPartOf": {"@id": URL + "#sito"}, "dateModified": d, "primaryImageOfPage": URL + "og.png"},
-        {"@type": "FAQPage", "@id": URL + "#faq", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in q]},
         {"@type": "Dataset", "@id": URL + "#dati", "name": "Offerte luce e gas per le famiglie, elaborate dagli open data ARERA",
          "description": "Offerte del mercato libero per clienti domestici con prezzo reale calcolato, aggiornate ogni giorno.",
          "url": URL, "dateModified": d, "inLanguage": "it-IT", "creator": {"@id": URL + "#org"}, "isBasedOn": "https://www.ilportaleofferte.it/", "license": URL + "note-legali#riutilizzo",
          "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": URL + "dati.json"}},
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/")
+
+
+def jsonld_come(q):
+    u = URL + "come-funziona"
+    g = [
+        {"@type": "WebPage", "@id": u + "#pagina", "url": u, "name": "Come funziona La giungla delle bollette", "inLanguage": "it-IT", "isPartOf": {"@id": URL + "#sito"}},
+        {"@type": "FAQPage", "@id": u + "#faq", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in q]},
     ]
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False).replace("</", "<\\/")
 
@@ -147,6 +155,7 @@ def robots():
 def sitemap(r):
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             f'  <url><loc>{URL}</loc><lastmod>{r["giorno"].isoformat()}</lastmod><changefreq>daily</changefreq></url>\n'
+            f'  <url><loc>{URL}come-funziona</loc><lastmod>{r["giorno"].isoformat()}</lastmod><changefreq>daily</changefreq></url>\n'
             f'  <url><loc>{URL}privacy</loc></url>\n  <url><loc>{URL}note-legali</loc></url>\n</urlset>\n')
 
 

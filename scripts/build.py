@@ -457,6 +457,85 @@ def esempio_storico(oggi, finale):
     return out
 
 
+NOMI_ESC = {
+    "non domestica": "Per aziende, non per la casa",
+    "riservata o condizionata": "Riservate o legate ad altri servizi",
+    "abbinata a un prodotto da comprare": "Valide solo se compri anche altro, come un'assicurazione o una caldaia",
+    "componenti regolate aggiuntive": "Con componenti fatturate a parte",
+    "struttura prezzi complessa": "Prezzi a scaglioni o che cambiano nel tempo",
+    "solo locale": "Valide solo in alcuni comuni",
+    "solo abbinata": "Solo insieme luce e gas",
+    "indice non gestito": "Legate a indici diversi da PUN e PSV",
+    "valori fuori scala": "Con valori anomali",
+    "dati incompleti": "Con dati incompleti",
+}
+
+PAGINA_COME = """<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{{if(localStorage.getItem('giungla-tema')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
+<title>Come funziona e domande frequenti | La giungla delle bollette</title>
+<meta name="description" content="Da dove vengono i dati, come calcoliamo il prezzo reale delle offerte luce e gas, quali offerte escludiamo e le risposte alle domande più frequenti.">
+<link rel="canonical" href="https://lagiungladellebollette.it/come-funziona">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#00b66b">
+<meta property="og:title" content="Come funziona | La giungla delle bollette">
+<meta property="og:image" content="https://lagiungladellebollette.it/og.png">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{jsonld}</script>
+{base}
+<style>
+.ph{{background:var(--gr);color:#0b0b0b}}
+.ph h1{{font-size:clamp(36px,5.6vw,62px)}}
+.ph p{{font-weight:600;margin:12px 0 0;font-size:clamp(17px,1.8vw,19px);max-width:60ch}}
+.ph .palm{{right:-30px;top:-30px;width:300px;color:#00804b;transform:rotate(8deg) scaleX(-1)}}
+.ph .cta{{margin-top:20px}}
+@media(max-width:640px){{.ph .palm{{width:170px;right:-50px;top:-20px}}}}
+</style>
+</head>
+<body>
+{sprite}
+{header}
+<section class="ph band">
+  <svg class="deco palm" viewBox="-40 -60 280 220" aria-hidden="true"><use href="#p-palm"/></svg>
+  <div class="wrap"><h1>Come funziona</h1><p>Da dove vengono i dati, come calcoliamo il prezzo reale e quali offerte lasciamo fuori. In fondo le domande più frequenti.</p><a class="cta" href="./#classifica">Vai alla classifica di oggi</a></div>
+</section>
+{corpo}
+{footer}
+{stats}
+<script>
+const testa = document.querySelector('.top');
+addEventListener('scroll', () => testa.classList.toggle('small', scrollY > 40), {{passive: true}});
+const on = document.querySelector('.top nav a.on');
+if (on) on.parentElement.scrollLeft = on.offsetLeft - 70;
+</script>
+</body>
+</html>
+"""
+
+
+def pagina_come(home, corpo, luce, gas, esclusi, cdispd, domande, lc, agg, fonti, logo):
+    tot = sum(sum(v.values()) for v in esclusi.values()) + len(luce) + len(gas)
+    righe = "".join(f"<div><span>{html.escape(n)}</span><b>{seo.mig(v)}</b></div>"
+                    for k, n in NOMI_ESC.items() if (v := esclusi["luce"].get(k, 0) + esclusi["gas"].get(k, 0)))
+    corpo = (corpo.replace("__CD__", f"{cdispd:.4f}".replace(".", ","))
+             .replace("__NTOT__", seo.mig(tot)).replace("__NOK__", seo.mig(len(luce) + len(gas)))
+             .replace("__ESCLUSI__", righe).replace("__FAQ__", seo.sezione_faq(domande))
+             .replace("<h2>Come funziona</h2>", "<h2>In tre passi</h2>")
+             .replace('<details class="det box">', '<details class="det box" open>'))
+    i = home.index('<svg width="0"')
+    sprite = home[i:home.index("</svg>", i) + 6]
+    base, header, footer = legale.parti(home, logo, lc["email"], agg, fonti)
+    header = header.replace('href="come-funziona"', 'href="come-funziona" class="on" aria-current="page"')
+    return PAGINA_COME.format(jsonld=seo.jsonld_come(domande), base=base, sprite=sprite, header=header, corpo=corpo, footer=footer, stats=legale.statistiche(lc))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--locale", help="cartella con file open data già scaricati")
@@ -519,8 +598,13 @@ def main():
     fonti = "; ".join(x for x in (indici.get("pun", {}).get("fonte"), indici.get("psv", {}).get("fonte")) if x) or "non disponibili"
     agg = f"Dati del Portale Offerte del {seo.data_it(giorno)}, controllati tre volte al giorno."
     lc = legale.genera(ROOT, SITE, logo, TEMPLATE.read_text(encoding="utf-8"), (ROOT / "scripts" / "fronde.svg").read_text(encoding="utf-8"), agg, fonti)
-    pagina = TEMPLATE.read_text(encoding="utf-8").replace("__FONT__", legale.FONT).replace("__EMAIL__", html.escape(lc["email"])).replace("__STATS__", legale.statistiche(lc)).replace("__HEAD__", seo.testa(rs, domande)).replace("__FAQ__", seo.sezione_faq(domande)).replace("__LOGO__", logo).replace("__PIANTE__", (ROOT / "scripts" / "piante.svg").read_text(encoding="utf-8") + (ROOT / "scripts" / "fronde.svg").read_text(encoding="utf-8")).replace("__DATI__", js.replace("</", "<\\/"))
+    tpl = TEMPLATE.read_text(encoding="utf-8")
+    a, b = tpl.index("<!--PAGINA-COME-->"), tpl.index("<!--/PAGINA-COME-->")
+    corpo_come, tpl = tpl[a + len("<!--PAGINA-COME-->"):b], tpl[:a] + tpl[b + len("<!--/PAGINA-COME-->"):]
+    pagina = tpl.replace("__FONT__", legale.FONT).replace("__EMAIL__", html.escape(lc["email"])).replace("__STATS__", legale.statistiche(lc)).replace("__HEAD__", seo.testa(rs, [])).replace("__FAQ__", seo.sezione_faq(domande)).replace("__LOGO__", logo).replace("__PIANTE__", (ROOT / "scripts" / "piante.svg").read_text(encoding="utf-8") + (ROOT / "scripts" / "fronde.svg").read_text(encoding="utf-8")).replace("__DATI__", js.replace("</", "<\\/"))
     (SITE / "index.html").write_text(pagina, encoding="utf-8")
+    come = pagina_come(pagina, corpo_come.replace("__PIANTE__", ""), luce, gas, {"luce": esc_l, "gas": esc_g}, pe.get("cdispd", 0), domande, lc, agg, fonti, logo)
+    (SITE / "come-funziona.html").write_text(come, encoding="utf-8")
     (SITE / "CNAME").write_text("lagiungladellebollette.it\n", encoding="utf-8")
     print(f"Sito generato in {SITE} con i dati del {giorno:%d/%m/%Y}")
 
