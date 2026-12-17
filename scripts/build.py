@@ -500,15 +500,19 @@ PAGINA_COME = """<!DOCTYPE html>
 .ph p{{font-weight:600;margin:12px 0 0;font-size:clamp(17px,1.8vw,19px);max-width:60ch}}
 .ph .palm{{right:-30px;top:-30px;width:300px;color:#00804b;transform:rotate(8deg) scaleX(-1)}}
 .ph .cta{{margin-top:20px}}
-@media(max-width:640px){{.ph .palm{{width:170px;right:-50px;top:-20px}}}}
+.ph{{padding-bottom:clamp(64px,8vw,120px)}}
+.ph .wrap{{min-height:clamp(240px,24vw,340px)}}
+.ph .htx{{max-width:min(640px,56%)}}
+.ph .tuc{{position:absolute;right:0;bottom:0;width:clamp(320px,38vw,560px);height:auto;z-index:0;pointer-events:none}}
+@media(max-width:760px){{.ph{{padding-bottom:210px}}.ph .wrap{{min-height:0}}.ph .htx{{max-width:100%}}.ph .tuc{{width:250px}}}}
 </style>
 </head>
 <body>
 {sprite}
 {header}
 <section class="ph band">
-  <svg class="deco palm" viewBox="-40 -60 280 220" aria-hidden="true"><use href="#p-palm"/></svg>
-  <div class="wrap"><h1>Come funziona</h1><p>Da dove vengono i dati, come calcoliamo il prezzo reale e quali offerte lasciamo fuori. In fondo le domande più frequenti.</p><a class="cta" href="./#classifica">Vai alla classifica di oggi</a></div>
+  <img class="tuc" src="tucano-lente.webp" width="1000" height="811" alt="Il tucano della giungla controlla le offerte con la lente d'ingrandimento">
+  <div class="wrap"><div class="htx"><h1>Come funziona</h1><p>Da dove vengono i dati, come calcoliamo il prezzo reale e quali offerte lasciamo fuori. In fondo le domande più frequenti.</p><a class="cta" href="./#classifica">Vai alla classifica di oggi</a></div></div>
 </section>
 {corpo}
 {footer}
@@ -640,6 +644,7 @@ def main():
     (SITE / "index.html").write_text(pagina, encoding="utf-8")
     come = pagina_come(pagina, corpo_come.replace("__PIANTE__", ""), luce, gas, {"luce": esc_l, "gas": esc_g}, pe.get("cdispd", 0), domande, lc, agg, fonti, logo)
     (SITE / "come-funziona.html").write_text(come, encoding="utf-8")
+    (SITE / "tucano-lente.webp").write_bytes((ROOT / "scripts" / "tucano-lente.webp").read_bytes())
     (SITE / "CNAME").write_text("lagiungladellebollette.it\n", encoding="utf-8")
     print(f"Sito generato in {SITE} con i dati del {giorno:%d/%m/%Y}")
 
