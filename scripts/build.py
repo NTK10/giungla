@@ -486,6 +486,10 @@ PAGINA_COME = """<!DOCTYPE html>
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#00b66b">
 <meta property="og:title" content="Come funziona | La giungla delle bollette">
+<meta property="og:description" content="Da dove vengono i dati, come calcoliamo il prezzo reale delle offerte luce e gas e quali offerte escludiamo.">
+<meta property="og:url" content="https://lagiungladellebollette.it/come-funziona">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://lagiungladellebollette.it/og.png">
 <link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{jsonld}</script>
@@ -532,7 +536,7 @@ def pagina_come(home, corpo, luce, gas, esclusi, cdispd, domande, lc, agg, fonti
     i = home.index('<svg width="0"')
     sprite = home[i:home.index("</svg>", i) + 6]
     base, header, footer = legale.parti(home, logo, lc["email"], agg, fonti)
-    header = header.replace('href="come-funziona"', 'href="come-funziona" class="on" aria-current="page"')
+    header = header.replace('class="pg"', 'class="pg on" aria-current="page"')
     return PAGINA_COME.format(jsonld=seo.jsonld_come(domande), base=base, sprite=sprite, header=header, corpo=corpo, footer=footer, stats=legale.statistiche(lc))
 
 
