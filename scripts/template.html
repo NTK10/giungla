@@ -195,7 +195,7 @@ html{scroll-padding-top:72px}
       <ul class="patto"><li>Nessuno sponsor</li><li>Nessuna commissione</li><li>Dati ufficiali, ogni giorno</li></ul>
     </div>
     <div class="stato" id="stato" role="status"><span class="pt" aria-hidden="true"></span><div><b id="st1"></b><small id="st2"></small></div></div>
-    <div class="hcards" id="hcards"></div>
+    <div class="hcards" id="hcards">__HERO__</div>
     <div class="hdots" id="hdots" role="group" aria-label="Scegli luce o gas"><button type="button" data-h="0" class="on">Luce</button><button type="button" data-h="1">Gas</button></div>
   </div>
 </section>
@@ -237,6 +237,8 @@ html{scroll-padding-top:72px}
 .fld label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .fld input,.fld select{font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
 .fld{flex:1 1 170px}
+.fld select{-webkit-appearance:none;appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
+:root[data-theme=dark] .fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2f2f2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
 .chk input{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:0;flex:none;border:2.5px solid var(--line);border-radius:38%;background:var(--card);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
 .chk input::after{content:"";width:11px;height:6px;border:3px solid #fff;border-top:0;border-right:0;margin-top:-3px;transform:rotate(-45deg) scale(0);transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
@@ -305,7 +307,7 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
 .cmpbar .lnk{background:none;border:0;color:var(--bg);text-decoration:underline;font-weight:600;cursor:pointer;min-height:40px}
 @media(max-width:640px){.cmpbar{bottom:auto;top:calc(var(--th,64px) + 8px);flex-wrap:nowrap;padding:8px 10px}.cmpch{display:none}.cmpbar .cta{flex:1;font-size:15px;padding:0 10px}.azi{width:100%;flex-wrap:nowrap}.azi .cfb{flex:1;justify-content:center;min-height:46px}.azi .cta{flex:2;width:auto}.cmpg{grid-template-columns:5.8em repeat(var(--k),minmax(150px,1fr));min-width:0}.cfb{font-size:13px;white-space:nowrap;padding:0 10px}}
 .cmpd{width:min(1120px,96vw);max-height:92vh;padding:0;border:3px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:8px 8px 0 var(--gr)}
-.cmpd::backdrop{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),rgba(6,20,13,.42);-webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);animation:bdin .4s ease-out}
+.cmpd::backdrop{background:rgba(6,20,13,.42);-webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);animation:bdin .4s ease-out}
 .cmpd[open]{animation:dlgin .45s cubic-bezier(.2,.9,.25,1.15)}
 .cmpd.via{animation:dlgout .28s cubic-bezier(.5,0,.75,0) forwards}
 .cmpd.via::backdrop{animation:bdout .32s ease-in forwards}
@@ -400,7 +402,7 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
       <p id="spieg"></p>
       <div class="seg" role="group" aria-label="Mostra i prezzi"><button type="button" data-v="u" id="v-u" aria-pressed="true">€/kWh</button><button type="button" data-v="m" id="v-m" aria-pressed="false">Al mese</button><button type="button" data-v="a" id="v-a" aria-pressed="false">All'anno</button></div>
     </div>
-    <div class="list" id="lista" aria-live="polite"></div>
+    <div class="list" id="lista" aria-live="polite">__LISTA__</div>
     <p class="hint" style="margin-top:18px"><a href="come-funziona">Come calcoliamo i prezzi e quali offerte lasciamo fuori</a></p>
     </div>
     </div>
@@ -574,6 +576,7 @@ details.altri summary:hover .chev{transform:translateY(2px)}details.altri[open] 
 <script>
 {
 const D = JSON.parse(document.getElementById('dati').textContent);
+for (const m of ['luce', 'gas']) D[m] = D[m].map(x => ({extra: 0, una: 0, sconti: [], avvisi: [], regioni: null, cmin: 0, cmax: 0, via: null, sito: null, penale: false, mesi: null, ...x}));
 const REG = [['','Tutta Italia'],['01','Piemonte'],['02',"Valle d'Aosta"],['03','Lombardia'],['04','Trentino-Alto Adige'],['05','Veneto'],['06','Friuli-Venezia Giulia'],['07','Liguria'],['08','Emilia-Romagna'],['09','Toscana'],['10','Umbria'],['11','Marche'],['12','Lazio'],['13','Abruzzo'],['14','Molise'],['15','Campania'],['16','Puglia'],['17','Basilicata'],['18','Calabria'],['19','Sicilia'],['20','Sardegna']];
 const MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 const SOGLIE = {luce: {u: 'kWh', s: [0.15, 0.18, 0.21], lo: 0.11, hi: 0.26}, gas: {u: 'Smc', s: [0.52, 0.68, 0.83], lo: 0.40, hi: 1.05}};

@@ -540,6 +540,37 @@ def pagina_come(home, corpo, luce, gas, esclusi, cdispd, domande, lc, agg, fonti
     return PAGINA_COME.format(jsonld=seo.jsonld_come(domande), base=base, sprite=sprite, header=header, corpo=corpo, footer=footer, stats=legale.statistiche(lc))
 
 
+PREDEFINITI = {"extra": 0, "una": 0, "sconti": [], "avvisi": [], "regioni": None, "cmin": 0, "cmax": 0, "via": None, "sito": None, "penale": False, "mesi": None}
+
+
+def snello(x):
+    return {k: v for k, v in x.items() if k not in ("piva", "canale_note") and not (k in PREDEFINITI and v == PREDEFINITI[k])}
+
+
+def statico_hero(luce, gas):
+    out = []
+    for m, lista, u, c in (("luce", luce, "kWh", 2700), ("gas", gas, "Smc", 1400)):
+        b = seo.migliori(lista, c, 1)
+        if not b:
+            continue
+        x = b[0]
+        out.append(f'<article class="hc"><div class="hh"><h2>{"Luce" if m == "luce" else "Gas"}</h2></div>'
+                   f'<p>Il prezzo fisso più conveniente di oggi è <b>{seo.eur(seo.reale(x, c))} €/{u}</b>, quota fissa compresa: '
+                   f'{html.escape(x["vend"])}, {html.escape(x["nome"])}.</p></article>')
+    return "".join(out)
+
+
+def statico_lista(luce, gas):
+    out = []
+    for m, lista, u, c in (("luce", luce, "kWh", 2700), ("gas", gas, "Smc", 1400)):
+        out.append(f'<h3>Le offerte {m} a prezzo fisso più convenienti di oggi</h3>')
+        for i, x in enumerate(seo.migliori(lista, c, 5), 1):
+            durata = f"bloccato {x['mesi']} mesi, " if x.get("mesi") else ""
+            out.append(f'<article class="of box"><div class="rk">{i}</div><div><div class="vn">{html.escape(x["vend"])}</div><div class="nm">{html.escape(x["nome"])}</div></div>'
+                       f'<div class="pz"><b>{seo.eur(seo.reale(x, c))} €</b><span>per {u}, quota fissa compresa, {durata}senza penale</span></div></article>')
+    return "".join(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--locale", help="cartella con file open data già scaricati")
@@ -585,8 +616,8 @@ def main():
         "esclusi": {"luce": esc_l, "gas": esc_g},
     }
     SITE.mkdir(parents=True, exist_ok=True)
-    js = json.dumps(dati, ensure_ascii=False, separators=(",", ":"))
-    (SITE / "dati.json").write_text(js, encoding="utf-8")
+    (SITE / "dati.json").write_text(json.dumps(dati, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    js = json.dumps({**dati, "luce": [snello(x) for x in luce], "gas": [snello(x) for x in gas]}, ensure_ascii=False, separators=(",", ":"))
     logo = (ROOT / "scripts" / "logo.svg").read_text(encoding="utf-8")
     (SITE / "logo.svg").write_text(logo, encoding="utf-8")
     for f in (ROOT / "scripts" / "icone").iterdir():
@@ -605,7 +636,7 @@ def main():
     tpl = TEMPLATE.read_text(encoding="utf-8")
     a, b = tpl.index("<!--PAGINA-COME-->"), tpl.index("<!--/PAGINA-COME-->")
     corpo_come, tpl = tpl[a + len("<!--PAGINA-COME-->"):b], tpl[:a] + tpl[b + len("<!--/PAGINA-COME-->"):]
-    pagina = tpl.replace("__FONT__", legale.FONT).replace("__EMAIL__", html.escape(lc["email"])).replace("__STATS__", legale.statistiche(lc)).replace("__HEAD__", seo.testa(rs, [])).replace("__FAQ__", seo.sezione_faq(domande)).replace("__LOGO__", logo).replace("__PIANTE__", (ROOT / "scripts" / "piante.svg").read_text(encoding="utf-8") + (ROOT / "scripts" / "fronde.svg").read_text(encoding="utf-8")).replace("__DATI__", js.replace("</", "<\\/"))
+    pagina = tpl.replace("__FONT__", legale.FONT).replace("__EMAIL__", html.escape(lc["email"])).replace("__STATS__", legale.statistiche(lc)).replace("__HEAD__", seo.testa(rs, [])).replace("__FAQ__", seo.sezione_faq(domande)).replace("__LOGO__", logo).replace("__PIANTE__", (ROOT / "scripts" / "piante.svg").read_text(encoding="utf-8") + (ROOT / "scripts" / "fronde.svg").read_text(encoding="utf-8")).replace("__DATI__", js.replace("</", "<\\/")).replace("__HERO__", statico_hero(luce, gas)).replace("__LISTA__", statico_lista(luce, gas))
     (SITE / "index.html").write_text(pagina, encoding="utf-8")
     come = pagina_come(pagina, corpo_come.replace("__PIANTE__", ""), luce, gas, {"luce": esc_l, "gas": esc_g}, pe.get("cdispd", 0), domande, lc, agg, fonti, logo)
     (SITE / "come-funziona.html").write_text(come, encoding="utf-8")
