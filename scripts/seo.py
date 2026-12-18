@@ -129,10 +129,10 @@ def titolo(r):
 
 
 def descrizione(r):
-    s = f"Oggi {data_it(r['giorno'])}"
+    s = ""
     if r["pl"] and r["pg"]:
-        s += f" il miglior prezzo fisso è {eur(r['pl'])} €/kWh per la luce e {eur(r['pg'])} €/Smc per il gas, quota fissa compresa."
-    return s + " Tutte le offerte di luce e gas del mercato libero, ogni giorno, senza sponsor e senza commissioni."
+        s = f"Oggi il miglior prezzo fisso è {eur(r['pl'])} €/kWh per la luce e {eur(r['pg'])} €/Smc per il gas, quota fissa compresa. "
+    return s + "Tutte le offerte di luce e gas del mercato libero, ogni giorno, senza sponsor e senza commissioni."
 
 
 def testa(r, q):
