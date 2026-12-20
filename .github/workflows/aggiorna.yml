@@ -27,10 +27,22 @@ jobs:
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v5
-      - name: Scarica open data e genera il sito
-        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} scripts/build.py --storico "${{ github.event.inputs.settimane || 0 }}"
-      - name: Salva lo storico dei prezzi
-        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} scripts/salva_storico.py
+      - name: Scarica open data e genera il sito (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: python scripts/build.py --storico "${{ github.event.inputs.settimane || 0 }}"
+      - name: Scarica open data e genera il sito (Mac)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: python3 scripts/build.py --storico "${{ github.event.inputs.settimane || 0 }}"
+      - name: Salva lo storico dei prezzi (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: python scripts/salva_storico.py
+      - name: Salva lo storico dei prezzi (Mac)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: python3 scripts/salva_storico.py
       - uses: actions/upload-artifact@v4
         with:
           name: sito
