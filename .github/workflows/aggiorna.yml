@@ -1,6 +1,8 @@
 name: Aggiorna offerte
 
 on:
+  schedule:
+    - cron: "17 5,11,17 * * *"
   workflow_dispatch:
     inputs:
       settimane:
@@ -19,19 +21,16 @@ concurrency:
 
 jobs:
   build:
-    runs-on: [self-hosted, macOS, giungla]
+    runs-on: [self-hosted, giungla]
     timeout-minutes: 60
+    env:
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v5
       - name: Scarica open data e genera il sito
-        run: python3 scripts/build.py --storico "${{ github.event.inputs.settimane || 0 }}"
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} scripts/build.py --storico "${{ github.event.inputs.settimane || 0 }}"
       - name: Salva lo storico dei prezzi
-        run: |
-          git config user.name "giungla-bot"
-          git config user.email "giungla-bot@users.noreply.github.com"
-          git add data/storico.json
-          git diff --cached --quiet || git commit -m "Storico prezzi $(date +%F)"
-          git push
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} scripts/salva_storico.py
       - uses: actions/upload-artifact@v4
         with:
           name: sito

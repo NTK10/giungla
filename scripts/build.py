@@ -9,7 +9,6 @@ import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import seo
@@ -84,6 +83,21 @@ def venditore(o):
         if k in host:
             return v
     return chiave.replace("-", " ").title() if chiave else "Venditore " + t(o, "IdentificativiOfferta/PIVA_UTENTE", "")
+
+
+def ora_italiana():
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.now(ZoneInfo("Europe/Rome")).replace(tzinfo=None)
+    except Exception:
+        utc = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+
+        def ultima_domenica(mese):
+            g = dt.datetime(utc.year, mese, 31, 1)
+            return g - dt.timedelta(days=(g.weekday() + 1) % 7)
+
+        estate = ultima_domenica(3) <= utc < ultima_domenica(10)
+        return utc + dt.timedelta(hours=2 if estate else 1)
 
 
 def scarica(url, dest, tentativi=3):
@@ -584,7 +598,7 @@ def main():
     ap.add_argument("--storico", type=int, default=0, help="ricostruisce lo storico scaricando N settimane passate")
     ap.add_argument("--anteprima", action="store_true", help="se lo storico è corto usa dati di esempio nel grafico")
     a = ap.parse_args()
-    adesso = dt.datetime.now(ZoneInfo("Europe/Rome")).replace(tzinfo=None)
+    adesso = ora_italiana()
     giorno, file = file_locali(a.locale) if a.locale else scarica_open_data(adesso.date())
     if a.locale:
         adesso = dt.datetime.combine(giorno, dt.time(12, 0))
