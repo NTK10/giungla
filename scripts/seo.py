@@ -3,6 +3,7 @@ import json
 
 URL = "https://lagiungladellebollette.it/"
 NOME = "La giungla delle bollette"
+CHI = "La giungla delle bollette è un comparatore online indipendente delle offerte luce e gas per le famiglie italiane"
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 SOGLIE = {"luce": [0.15, 0.18, 0.21], "gas": [0.52, 0.68, 0.83]}
 GIUDIZI = ["ottimo", "buono", "nella media", "caro"]
@@ -60,7 +61,8 @@ def riepilogo(giorno, luce, gas, indici, tot, confrontate):
 
 def faq(r):
     d = data_it(r["giorno"])
-    q = []
+    q = [("Che cos'è La giungla delle bollette?",
+          f"{CHI}. Usa gli open data ufficiali del Portale Offerte di ARERA, calcola il prezzo reale con la quota fissa compresa e mette in fila le offerte dalla più conveniente. È gratuito, senza sponsor e senza commissioni.")]
     for m, u, cons, p in (("luce", "kWh", 2700, r["pl"]), ("gas", "Smc", 1400, r["pg"])):
         lst = r[m]
         if not lst:
@@ -102,10 +104,10 @@ def sezione_faq(q):
 def jsonld(r, q):
     d = r["giorno"].isoformat()
     g = [
-        {"@type": "Organization", "@id": URL + "#org", "name": NOME, "url": URL, "logo": URL + "logo.svg"},
-        {"@type": "WebSite", "@id": URL + "#sito", "name": NOME, "url": URL, "inLanguage": "it-IT", "publisher": {"@id": URL + "#org"}},
+        {"@type": "Organization", "@id": URL + "#org", "name": NOME, "alternateName": ["Giungla delle bollette", "lagiungladellebollette.it"], "description": CHI + ".", "url": URL, "logo": URL + "icon-512.png"},
+        {"@type": "WebSite", "@id": URL + "#sito", "name": NOME, "alternateName": ["Giungla delle bollette", "lagiungladellebollette.it"], "url": URL, "inLanguage": "it-IT", "publisher": {"@id": URL + "#org"}},
         {"@type": "WebPage", "@id": URL + "#pagina", "url": URL, "name": titolo(r), "description": descrizione(r), "inLanguage": "it-IT",
-         "isPartOf": {"@id": URL + "#sito"}, "dateModified": d, "primaryImageOfPage": URL + "og.png"},
+         "isPartOf": {"@id": URL + "#sito"}, "about": {"@id": URL + "#org"}, "primaryImageOfPage": URL + "og.png"},
         {"@type": "Dataset", "@id": URL + "#dati", "name": "Offerte luce e gas per le famiglie, elaborate dagli open data ARERA",
          "description": "Offerte del mercato libero per clienti domestici con prezzo reale calcolato, aggiornate ogni giorno.",
          "url": URL, "dateModified": d, "inLanguage": "it-IT", "creator": {"@id": URL + "#org"}, "isBasedOn": "https://www.ilportaleofferte.it/", "license": URL + "note-legali#riutilizzo",
@@ -124,15 +126,11 @@ def jsonld_come(q):
 
 
 def titolo(r):
-    g = r["giorno"]
-    return f"Offerte luce e gas più convenienti di oggi, {MESI[g.month - 1]} {g.year} | {NOME}"
+    return f"{NOME}: offerte luce e gas a confronto"
 
 
 def descrizione(r):
-    s = ""
-    if r["pl"] and r["pg"]:
-        s = f"Oggi il miglior prezzo fisso è {eur(r['pl'])} €/kWh per la luce e {eur(r['pg'])} €/Smc per il gas, quota fissa compresa. "
-    return s + "Tutte le offerte di luce e gas del mercato libero, ogni giorno, senza sponsor e senza commissioni."
+    return "Il comparatore indipendente delle offerte luce e gas: prezzi reali con la quota fissa compresa, dati ufficiali ARERA aggiornati ogni giorno. Senza sponsor né commissioni."
 
 
 def testa(r, q):
